@@ -6,7 +6,7 @@ import numpy as np
 import random
 
 from config import DataConfig, TrainConfig
-from model import Discriminator
+from model import Discriminator, Generator
 from prepare_dataset import build_dataset
 
 data_cfg = DataConfig()
@@ -98,7 +98,19 @@ def train_baseline():
 
 
 def train_cat_gan():
-    pass
+    labeled_train_ds, unlabeled_train_ds, test_ds = build_dataset(0)
+    print(f"Length of labeled train data: {len(labeled_train_ds)}, "
+          f"unlabeled train data: {len(unlabeled_train_ds)}, "
+          f"test data: {len(test_ds)}")
 
+    # dataloader avec étiquette, qui a un seul batch: {"image": (100, 1, 28, 28), "label": (100,)}
+    lb_train_loader = DataLoader(labeled_train_ds, batch_size=train_cfg.batch_size, shuffle=True)
+    # dataloader non étiquette, qui a 599 batch: {"image": (100, 1, 28, 28)}
+    unlb_train_loader = DataLoader(unlabeled_train_ds, batch_size=train_cfg.batch_size, shuffle=True)
+    # test dataloader, 100 batch: {"image": (100, 1, 28, 28), "label": (100,)}
+    test_loader = DataLoader(test_ds, batch_size=train_cfg.batch_size)
+    
+    
+    
 if __name__ == "__main__":
-    train_baseline()
+    train_cat_gan()

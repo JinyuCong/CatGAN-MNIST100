@@ -8,6 +8,10 @@ from config import DataConfig
 cfg = DataConfig()
 
 class Mnist100Dataset(Dataset):
+    """Ensemble de données d'entraînement : lorsqu'aucune étiquette n'est fournie, 
+    il s'agit d'un ensemble d'entraînement non étiqueté qui renvoie uniquement des images ; 
+    lorsqu'une étiquette est fournie, il renvoie à la fois l'image et l'étiquette.
+    """
     def __init__(self, images: torch.Tensor, labels: torch.Tensor|None = None):
         super().__init__()
         self.images = images

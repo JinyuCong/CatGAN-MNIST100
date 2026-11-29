@@ -10,7 +10,7 @@ class DataConfig:
     
 @dataclass
 class TrainConfig:
-    batch_size: int = 64
+    batch_size: int = 100
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
     epochs: int = 1000  # 100 échantillons : seulement 2 pas par epoch, 2000 pas au total
     train_random_seeds: list[int] = field(default_factory=lambda: [3, 4, 5])
