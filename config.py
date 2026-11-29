@@ -1,24 +1,24 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import torch
 
 @dataclass
 class DataConfig:
-    dataset_name: str = "ylecun/mnist"  # 数据集名称
-    num_classes: int = 10  # 数据集类别数
-    n_per_class: int = 10  # 构造有标签数据集时每一类的采样数
-    sampling_seed: int = 0  # 采样种子
+    dataset_name: str = "ylecun/mnist"  # Nom du jeu de données
+    num_classes: int = 10  # Nombre de classes du jeu de données
+    n_per_class: int = 10  # Nombre d'échantillons par classe pour construire le jeu étiqueté
+    sampling_seeds: list[int] = field(default_factory=lambda: [0, 1, 2])  # Graines d'échantillonnage
     
 @dataclass
 class TrainConfig:
     batch_size: int = 64
-    shuffle: bool = True
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
-    epochs: int = 100
+    epochs: int = 1000  # 100 échantillons : seulement 2 pas par epoch, 2000 pas au total
+    train_random_seeds: list[int] = field(default_factory=lambda: [3, 4, 5])
     
     baseline_lr: float = 1e-3
     gan_lr: float = 2e-4
     beta1: float = 0.5
     beta2: float = 0.999
     
-    ce_lambda: float = 1  # 有标签的交叉熵项的系数
+    ce_lambda: float = 1  # Coefficient du terme d'entropie croisée sur les données étiquetées
     ckpt_dir: str = "checkpoint/"
