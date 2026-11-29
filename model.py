@@ -23,8 +23,7 @@ class Discriminator(nn.Module):
         )
         
     def forward(self, x: torch.Tensor):
-        x = self.net(x)
-        return torch.softmax(x, dim=-1)
+        return self.net(x)
     
     
 class Generator(nn.Module):

@@ -75,14 +75,17 @@ def build_dataset() -> tuple[Mnist100Dataset, ...]:
     # 给训练集采样100个有标签数据，剩下的为无标签
     labeled_img, labels, unlabeled_img = sample_by_label(train_images, train_labels)
     
-    assert labeled_img.shape == (100, 28, 28)
-    assert labels.shape == (100,)
-    assert unlabeled_img.shape == (59900, 28, 28)
-    assert test_images.shape == (10000, 28, 28)
-    assert test_labels.shape == (10000,)
+    labeled_img = torch.tensor(labeled_img, dtype=torch.float32).unsqueeze(1)
+    labels = torch.tensor(labels, dtype=torch.int64)
+    unlabeled_img = torch.tensor(unlabeled_img, dtype=torch.float32).unsqueeze(1)
+    test_images = torch.tensor(test_images, dtype=torch.float32).unsqueeze(1)
+    test_labels = torch.tensor(test_labels, dtype=torch.int64)
     
-    labeled_img, labels, unlabeled_img = torch.tensor(labeled_img, dtype=torch.float32), torch.tensor(labels, dtype=torch.int), torch.tensor(unlabeled_img, dtype=torch.float32)
-    test_images, test_labels = torch.tensor(test_images, dtype=torch.float32), torch.tensor(test_labels, dtype=torch.int)
+    assert labeled_img.size() == torch.Size([100, 1, 28, 28])
+    assert labels.size() == torch.Size([100,])
+    assert unlabeled_img.size() == torch.Size([59900, 1, 28, 28])
+    assert test_images.size() == torch.Size([10000, 1, 28, 28])
+    assert test_labels.size() == torch.Size([10000,])
     
     labeled_train_ds = Mnist100Dataset(labeled_img, labels)
     unlabeled_train_ds = Mnist100Dataset(unlabeled_img)
