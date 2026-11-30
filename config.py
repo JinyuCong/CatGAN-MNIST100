@@ -12,13 +12,15 @@ class DataConfig:
 class TrainConfig:
     batch_size: int = 100
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
-    epochs: int = 1000  # 100 échantillons : seulement 2 pas par epoch, 2000 pas au total
+    baseline_epochs: int = 1000  # epochs pour le baseline
+    gan_epochs: int = 10  # epochs pour GAN
     train_random_seeds: list[int] = field(default_factory=lambda: [3, 4, 5])
     
-    baseline_lr: float = 1e-3
-    gan_lr: float = 2e-4
+    baseline_lr: float = 1e-3  # learn rate pour baseline
+    gan_lr: float = 2e-4  # learn rate pour CatGAN
     beta1: float = 0.5
     beta2: float = 0.999
     
     ce_lambda: float = 1  # Coefficient du terme d'entropie croisée sur les données étiquetées
+    z_dim: int = 128  # Dimensions du bruit utilisé pour générer des images
     ckpt_dir: str = "checkpoint/"

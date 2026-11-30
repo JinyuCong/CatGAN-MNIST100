@@ -27,7 +27,7 @@ class Discriminator(nn.Module):
     
     
 class Generator(nn.Module):
-    def __init__(self, z_dim=128):
+    def __init__(self, z_dim: int):
         super().__init__()
         self.fc = nn.Sequential(
             nn.Linear(z_dim, 7 * 7 * 96),
