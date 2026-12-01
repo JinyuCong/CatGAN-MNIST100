@@ -1,0 +1,165 @@
+import random
+import numpy as np
+import torch
+import logging
+import os
+import json
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
+from torchvision.utils import save_image
+
+
+def seed_everything(seed: int, deterministic: bool = True):
+    """Fixe la graine utilisée pendant l'entraînement : avec la même graine, 
+    les paramètres du modèle et les résultats sont quasiment identiques
+
+    Args:
+        seed (int, optional): Graine
+        deterministic (bool, optional): Rendre cudnn déterministe ou non
+    """
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)  # Fixe la graine de tous les GPU en multi-GPU
+
+    if deterministic:
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+        torch.use_deterministic_algorithms(True, warn_only=True)
+
+
+def get_logger(name: str, log_dir: str = None) -> logging.Logger:
+    """
+    Créer et configurer un logger
+
+    Comportement :
+      - Affichage simultané sur la console (StreamHandler)
+      - Si log_dir est fourni, écriture également dans un fichier (FileHandler)
+      - Format : [heure] [niveau] message
+    """
+    logger = logging.getLogger(name)
+    logger.setLevel(logging.INFO)
+
+    handler = logging.StreamHandler()
+    handler.setLevel(logging.DEBUG)
+
+    formatter = logging.Formatter(
+        "[%(asctime)s] [%(levelname)s] %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S"
+    )
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
+
+    if log_dir:
+        from logging.handlers import RotatingFileHandler
+        os.makedirs(log_dir, exist_ok=True)
+        file_handler = RotatingFileHandler(
+            os.path.join(log_dir, f"{name}.log"),
+            maxBytes=5*1024*1024, backupCount=3
+        )
+        file_handler.setLevel(logging.DEBUG)
+        file_handler.setFormatter(formatter)
+        logger.addHandler(file_handler)
+
+    return logger
+
+
+ENTROPY_KEYS = ["H_marg_real", "H_marg_fake", "H_real", "H_fake"]
+
+
+def save_json(obj, path: str) -> None:
+    """Enregistre un objet (dict / list) au format JSON, en créant le dossier si besoin"""
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2)
+
+
+def load_json(path: str):
+    """Charge un fichier JSON"""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def plot_acc_comparison(accs: dict[str, list[float]], path: str) -> None:
+    """Figure 1 : accuracy de test de chaque méthode (moyenne +- écart-type sur les graines)
+
+    Args:
+        accs (dict[str, list[float]]): {nom de la méthode: [acc de chaque graine]}
+        path (str): Chemin du fichier image
+    """
+    names = list(accs.keys())
+    means = [np.mean(accs[n]) * 100 for n in names]
+    stds = [np.std(accs[n]) * 100 for n in names]
+
+    plt.figure(figsize=(4, 4))
+    plt.bar(names, means, yerr=stds, capsize=6)
+    plt.ylabel("Test accuracy (%)")
+    plt.ylim(min(means) - 10, 100)
+    plt.title("MNIST, 100 labels")
+    plt.tight_layout()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    plt.savefig(path, dpi=200)
+    plt.close()
+
+
+def plot_entropy_curves(histories: list[dict[str, list[float]]], path: str, num_classes: int = 10) -> None:
+    """Figure 2 : évolution des quatre entropies au fil des epochs (moyenne sur les graines)
+
+    Args:
+        histories (list[dict[str, list[float]]]): une entrée par graine, {nom de l'entropie: [valeur à chaque epoch]}
+        path (str): Chemin du fichier image
+        num_classes (int, optional): Nombre de classes, pour tracer la borne supérieure log K
+    """
+    plt.figure(figsize=(8, 4))
+    for key in ENTROPY_KEYS:
+        mean = np.mean([h[key] for h in histories], axis=0)  # moyenne sur les graines
+        plt.plot(range(1, len(mean) + 1), mean, label=key)
+    plt.axhline(np.log(num_classes), color="gray", ls=":", label=f"log {num_classes}")
+    plt.xlabel("Epoch")
+    plt.gca().xaxis.set_major_locator(MaxNLocator(integer=True))  # epochs entières uniquement
+    plt.ylabel("Entropy")
+    plt.legend(loc="upper left", bbox_to_anchor=(1.02, 1))
+    plt.tight_layout()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    plt.savefig(path, dpi=200)
+    plt.close()
+    
+
+@torch.no_grad()
+def save_generated_samples(gen: torch.nn.Module, fixed_z: torch.Tensor, path: str, nrow: int = 8) -> None:
+    """Figure 3 : enregistre une grille d'images générées à partir d'un bruit fixe.
+    Utiliser le même fixed_z à chaque epoch permet de suivre l'évolution du générateur.
+
+    Args:
+        gen (torch.nn.Module): Générateur
+        fixed_z (torch.Tensor): Bruit fixe, forme (N, z_dim), par ex. N = 64
+        path (str): Chemin du fichier .png
+        nrow (int, optional): Nombre d'images par ligne
+    """
+    was_training = gen.training
+    gen.eval()
+    imgs = gen(fixed_z)
+    gen.train(was_training)
+
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    save_image(imgs, path, nrow=nrow, padding=2, pad_value=1.0)
+
+
+def make_plots(results_dir: str = "results/", fig_dir: str = "figures/", num_classes: int = 10) -> None:
+    """Lit les JSON enregistrés pendant l'entraînement et trace les figures 1 et 2.
+    Les fichiers absents sont ignorés (par ex. si la baseline n'a pas encore été lancée).
+    """
+    accs = {}
+    for name, fname in [("Baseline", "baseline_acc.json"), ("CatGAN", "catgan_acc.json")]:
+        p = os.path.join(results_dir, fname)
+        if os.path.exists(p):
+            accs[name] = load_json(p)
+    if accs:
+        plot_acc_comparison(accs, os.path.join(fig_dir, "acc_comparison.png"))
+
+    p = os.path.join(results_dir, "catgan_history.json")
+    if os.path.exists(p):
+        plot_entropy_curves(load_json(p), os.path.join(fig_dir, "entropy_curves.png"), num_classes)

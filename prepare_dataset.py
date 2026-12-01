@@ -3,9 +3,8 @@ from torch.utils.data import Dataset, DataLoader
 from datasets import load_dataset, DatasetDict
 import numpy as np
 
-from config import DataConfig
+from config import cfg
 
-cfg = DataConfig()
 
 class Mnist100Dataset(Dataset):
     """Ensemble de données d'entraînement : lorsqu'aucune étiquette n'est fournie, 
@@ -28,7 +27,7 @@ class Mnist100Dataset(Dataset):
     
     
 def sample_by_label(images: np.ndarray, labels: np.ndarray, sampling_seed: int,
-                    num_classes: int = cfg.num_classes, n_per_class: int = cfg.n_per_class) -> tuple[np.ndarray, ...]:
+                    num_classes: int = 10, n_per_class: int = 10) -> tuple[np.ndarray, ...]:
     """Échantillonne aléatoirement chaque classe : les données tirées sont étiquetées, le reste de la classe est non étiqueté
 
     Args:
@@ -69,7 +68,7 @@ def build_dataset(sampling_seed: int) -> tuple[Mnist100Dataset, ...]:
     Returns:
         tuple[Mnist100Dataset, ...]: entraînement étiqueté (100 exemples), entraînement non étiqueté, test étiqueté
     """
-    raw_ds = load_dataset(cfg.dataset_name)
+    raw_ds = load_dataset(cfg.data.dataset_name)
     train_set, test_set = raw_ds["train"], raw_ds["test"]
     
     train_images = np.array([np.array(row["image"]) for row in train_set])  # (60000, 28, 28)
@@ -78,8 +77,9 @@ def build_dataset(sampling_seed: int) -> tuple[Mnist100Dataset, ...]:
     test_images = np.array([np.array(row["image"]) for row in test_set])  # (10000, 28, 28)
     test_labels = np.array([row["label"] for row in test_set])  # (10000,)
     
-    # Tire 100 exemples étiquetés de l'entraînement, le reste est non étiqueté
-    labeled_img, labels, unlabeled_img = sample_by_label(train_images, train_labels, sampling_seed=sampling_seed)
+    # tire 100 exemples étiquetés de l'entraînement, le reste est non étiqueté
+    labeled_img, labels, unlabeled_img = sample_by_label(train_images, train_labels, sampling_seed=sampling_seed,
+                                                     num_classes=cfg.data.num_classes, n_per_class=cfg.data.n_per_class)
     
     labeled_img = torch.tensor(labeled_img, dtype=torch.float32).unsqueeze(1) / 255.0
     labels = torch.tensor(labels, dtype=torch.int64)

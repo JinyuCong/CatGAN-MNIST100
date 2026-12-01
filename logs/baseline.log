@@ -1,0 +1,112 @@
+[2026-12-01 12:25:32] [INFO] Length of labeled train data: 100, test data: 10000
+[2026-12-01 12:25:32] [INFO] Train seed: 3, sampling seed: 0
+[2026-12-01 12:25:33] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:25:33] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:25:34] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:25:34] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:25:35] [INFO] Epoch 500 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:25:35] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:36] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:36] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:36] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:37] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:37] [INFO] Test accuracy: 0.925
+[2026-12-01 12:25:37] [INFO] Train seed: 4, sampling seed: 0
+[2026-12-01 12:25:38] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:25:38] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:25:38] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:25:39] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:25:39] [INFO] Epoch 500 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:40] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:40] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:41] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:41] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:42] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:42] [INFO] Test accuracy: 0.925
+[2026-12-01 12:25:42] [INFO] Train seed: 5, sampling seed: 0
+[2026-12-01 12:25:42] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:25:43] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:25:43] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:25:44] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:25:44] [INFO] Epoch 500 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:45] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:45] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:45] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:46] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:46] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:47] [INFO] Test accuracy: 0.931
+[2026-12-01 12:25:55] [INFO] Length of labeled train data: 100, test data: 10000
+[2026-12-01 12:25:55] [INFO] Train seed: 3, sampling seed: 1
+[2026-12-01 12:25:56] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:25:57] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:25:57] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:25:58] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:25:58] [INFO] Epoch 500 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:59] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:59] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:25:59] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:00] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:01] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:01] [INFO] Test accuracy: 0.908
+[2026-12-01 12:26:01] [INFO] Train seed: 4, sampling seed: 1
+[2026-12-01 12:26:01] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:26:02] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:26:02] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:26:03] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:26:03] [INFO] Epoch 500 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:04] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:04] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:05] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:05] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:06] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:06] [INFO] Test accuracy: 0.901
+[2026-12-01 12:26:06] [INFO] Train seed: 5, sampling seed: 1
+[2026-12-01 12:26:06] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:26:07] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:26:07] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:26:08] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:26:08] [INFO] Epoch 500 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:09] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:10] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:10] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:11] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:11] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:11] [INFO] Test accuracy: 0.908
+[2026-12-01 12:26:22] [INFO] Length of labeled train data: 100, test data: 10000
+[2026-12-01 12:26:22] [INFO] Train seed: 3, sampling seed: 2
+[2026-12-01 12:26:23] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:26:24] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:26:24] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:26:25] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:26:25] [INFO] Epoch 500 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:26:26] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:26] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:27] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:27] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:28] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:28] [INFO] Test accuracy: 0.901
+[2026-12-01 12:26:28] [INFO] Train seed: 4, sampling seed: 2
+[2026-12-01 12:26:29] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:26:29] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:26:29] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:26:30] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:26:30] [INFO] Epoch 500 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:31] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:31] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:32] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:32] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:33] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:33] [INFO] Test accuracy: 0.912
+[2026-12-01 12:26:33] [INFO] Train seed: 5, sampling seed: 2
+[2026-12-01 12:26:34] [INFO] Epoch 100 | loss: 0.010, train accuracy: 1.000
+[2026-12-01 12:26:34] [INFO] Epoch 200 | loss: 0.004, train accuracy: 1.000
+[2026-12-01 12:26:34] [INFO] Epoch 300 | loss: 0.003, train accuracy: 1.000
+[2026-12-01 12:26:35] [INFO] Epoch 400 | loss: 0.002, train accuracy: 1.000
+[2026-12-01 12:26:35] [INFO] Epoch 500 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:36] [INFO] Epoch 600 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:36] [INFO] Epoch 700 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:37] [INFO] Epoch 800 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:37] [INFO] Epoch 900 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:38] [INFO] Epoch 1000 | loss: 0.001, train accuracy: 1.000
+[2026-12-01 12:26:38] [INFO] Test accuracy: 0.916
+[2026-12-01 12:26:38] [INFO] Test accuracy mean: 0.9142, std: 0.0100

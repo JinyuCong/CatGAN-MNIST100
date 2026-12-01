@@ -1,28 +1,52 @@
 import torch
 import torch.nn as nn
 
-class Discriminator(nn.Module):
-    def __init__(self):
+from config import cfg
+
+class GaussianNoise(nn.Module):
+    def __init__(self, std: float = cfg.model.noise_std):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=5, padding=2),
-            nn.LeakyReLU(),
-            nn.MaxPool2d(3, stride=2),
-            nn.Conv2d(32, 64, kernel_size=3, padding=1),
-            nn.LeakyReLU(),
-            nn.Conv2d(64, 64, kernel_size=3, padding=1),
-            nn.LeakyReLU(),
-            nn.MaxPool2d(3, stride=2),
-            nn.Conv2d(64, 128, kernel_size=3, padding=1),
-            nn.LeakyReLU(),
-            nn.Conv2d(128, 10, kernel_size=1),
-            nn.LeakyReLU(),
-            nn.Flatten(),
-            nn.Linear(360, 128),
-            nn.Linear(128, 10),
+        self.std = std
+
+    def forward(self, x):
+        if self.training and self.std > 0:
+            return x + self.std * torch.randn_like(x)
+        return x
+
+
+class ConvBlock(nn.Module):
+    def __init__(self, in_channel: int, out_channel: int, 
+                 kernel_size: int, std: int):
+        super().__init__()
+        self.blk = nn.Sequential(
+            nn.Conv2d(in_channel, out_channel, kernel_size, padding=kernel_size // 2),
+            nn.BatchNorm2d(out_channel),
+            GaussianNoise(std),
+            nn.LeakyReLU(0.1),
         )
         
     def forward(self, x: torch.Tensor):
+        return self.blk(x)
+
+
+class Discriminator(nn.Module):
+    def __init__(self, noise_std: float = cfg.model.noise_std):
+        super().__init__()
+        self.net = nn.Sequential(
+            GaussianNoise(noise_std),  # 输入像素加噪声
+            ConvBlock(1, 32, 5, noise_std),
+            nn.MaxPool2d(3, stride=2),
+            ConvBlock(32, 64, 3, noise_std),
+            ConvBlock(64, 64, 3, noise_std),
+            nn.MaxPool2d(3, stride=2),
+            ConvBlock(64, 128, 3, noise_std),
+            ConvBlock(128, 10, 1, noise_std),
+            nn.Flatten(),
+            nn.Linear(360, 128), nn.BatchNorm1d(128), GaussianNoise(noise_std), nn.LeakyReLU(0.1),
+            nn.Linear(128, 10),  # 输出层：不加 BN 和噪声
+        )
+
+    def forward(self, x):
         return self.net(x)
     
     
