@@ -33,7 +33,7 @@ class Discriminator(nn.Module):
     def __init__(self, noise_std: float = cfg.model.noise_std):
         super().__init__()
         self.net = nn.Sequential(
-            GaussianNoise(noise_std),  # 输入像素加噪声
+            GaussianNoise(noise_std),  # bruit gaussien sur les pixels d'entrée
             ConvBlock(1, 32, 5, noise_std),
             nn.MaxPool2d(3, stride=2),
             ConvBlock(32, 64, 3, noise_std),
@@ -43,7 +43,7 @@ class Discriminator(nn.Module):
             ConvBlock(128, 10, 1, noise_std),
             nn.Flatten(),
             nn.Linear(360, 128), nn.BatchNorm1d(128), GaussianNoise(noise_std), nn.LeakyReLU(0.1),
-            nn.Linear(128, 10),  # 输出层：不加 BN 和噪声
+            nn.Linear(128, 10),  # couche de sortie : ni BN ni bruit
         )
 
     def forward(self, x):

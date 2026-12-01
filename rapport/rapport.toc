@@ -1,0 +1,35 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {section}{\numberline {2}Description des méthodes utilisées}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Données et protocole de découpage}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Rappel : les réseaux adverses génératifs (GAN)}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}CatGAN}{2}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Entropies utilisées}{2}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Objectif du discriminateur}{2}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}Objectif du générateur}{2}{subsubsection.2.3.3}%
+\contentsline {subsubsection}{\numberline {2.3.4}Extension semi-supervisée}{2}{subsubsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.4}Architectures}{2}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Détails d'entraînement}{2}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Différences avec l'article original}{2}{subsection.2.6}%
+\contentsline {section}{\numberline {3}Baseline : réseau entraîné sur uniquement 100 exemples}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Modèle}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Entraînement}{2}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Résultat de la baseline}{2}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Résultats obtenus}{2}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Comparaison baseline / CatGAN}{3}{subsection.4.1}%
+\contentsline {paragraph}{Une distribution bimodale.}{3}{section*.5}%
+\contentsline {paragraph}{La baseline.}{3}{section*.6}%
+\contentsline {subsection}{\numberline {4.2}Dynamique d'entraînement de CatGAN}{4}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Images générées}{5}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Discussion}{5}{subsection.4.4}%
+\contentsline {paragraph}{Origine possible des exécutions moins bonnes.}{5}{section*.9}%
+\contentsline {paragraph}{Écart avec l'article original.}{6}{section*.10}%
+\contentsline {paragraph}{Validité de l'évaluation.}{6}{section*.11}%
+\contentsline {section}{\numberline {5}Conclusion}{6}{section.5}%
+\contentsline {section}{\numberline {A}Code commenté}{6}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}\texttt {config.py} -- hyperparamètres}{6}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}\texttt {prepare\_dataset.py} -- données}{7}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}\texttt {model.py} -- architectures}{9}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}\texttt {train.py} -- entraînement et fonctions de perte}{10}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}\texttt {utils.py} -- utilitaires et figures}{15}{subsection.A.5}%
+\contentsline {subsection}{\numberline {A.6}\texttt {main.py} -- point d'entrée}{18}{subsection.A.6}%

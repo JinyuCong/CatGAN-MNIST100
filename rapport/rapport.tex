@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+
+% ----------------------------------------------------------------------
+% Paquets
+% ----------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{float}  % option [H] : flottant placé exactement à cet endroit
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}  % les figures sont générées dans ../figures
+
+% Style du code en annexe
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{red!60!black},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  frame=single, rulecolor=\color{gray!50},
+  breaklines=true, breakatwhitespace=true,
+  showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true,
+  % caractères accentués dans les commentaires et docstrings
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {â}{{\^a}}1
+           {ç}{{\c{c}}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1 {ù}{{\`u}}1
+           {É}{{\'E}}1 {±}{{$\pm$}}1 {×}{{$\times$}}1
+}
+
+% ----------------------------------------------------------------------
+% Titre
+% ----------------------------------------------------------------------
+\title{Prédiction des données MNIST avec uniquement 100 labels\\[0.3em]
+\large Apprentissage semi-supervisé avec CatGAN}
+\author{Jinyu Cong, Wael Akil, Furkan Narin, Clément Tang}  % TODO : vérifier / compléter
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% TODO : 5--8 lignes. Problème (100 images étiquetées, 59\,900 non étiquetées),
+% méthode (CatGAN, Springenberg 2016), baseline (même réseau, supervisé seul),
+% résultat principal (accuracy moyenne baseline vs CatGAN sur 9 exécutions).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+% ======================================================================
+% TODO
+% - Contexte : l'étiquetage coûte cher, l'apprentissage semi-supervisé
+%   exploite les données non étiquetées.
+% - Tâche : MNIST, 100 images étiquetées (10 par classe), le reste sans label.
+% - Approche choisie : CatGAN, et pourquoi (classifieur + GAN, adapté au
+%   faible nombre d'étiquettes).
+% - Plan du rapport.
+
+% ======================================================================
+\section{Description des méthodes utilisées}
+\label{sec:methodes}
+% ======================================================================
+
+\subsection{Données et protocole de découpage}
+\label{subsec:donnees}
+% TODO
+% - MNIST : 60\,000 images d'entraînement, 10\,000 de test, 28x28, niveaux de gris,
+%   pixels normalisés dans [0, 1].
+% - Tirage de 10 images par classe -> 100 images étiquetées,
+%   59\,900 images restantes utilisées sans étiquette.
+% - Le jeu de test n'est utilisé qu'une seule fois, à la fin.
+
+\subsection{Rappel : les réseaux adverses génératifs (GAN)}
+\label{subsec:gan}
+% TODO : principe du GAN (générateur G, discriminateur D, jeu min-max).
+
+\subsection{CatGAN}
+\label{subsec:catgan}
+% TODO : idée générale -- D est un classifieur à K = 10 classes, au lieu
+% d'un discriminateur binaire vrai / faux.
+
+\subsubsection{Entropies utilisées}
+% TODO : définir l'entropie conditionnelle H[p(y|x)] et l'entropie
+% marginale H[p(y)] (moyenne des probabilités sur le batch, puis entropie).
+
+\subsubsection{Objectif du discriminateur}
+% TODO : équation de L_D et interprétation de chaque terme.
+\begin{equation}
+  \mathcal{L}_D = % TODO
+  \label{eq:loss_d}
+\end{equation}
+
+\subsubsection{Objectif du générateur}
+% TODO : équation de L_G et interprétation.
+\begin{equation}
+  \mathcal{L}_G = % TODO
+  \label{eq:loss_g}
+\end{equation}
+
+\subsubsection{Extension semi-supervisée}
+% TODO : terme d'entropie croisée sur les 100 images étiquetées, poids lambda.
+
+\subsection{Architectures}
+\label{subsec:architectures}
+% TODO : discriminateur et générateur (d'après le tableau 4 de l'article),
+% BatchNorm, bruit gaussien, LeakyReLU(0.1).
+\begin{table}[h]
+  \centering
+  \caption{Architectures du discriminateur et du générateur.}
+  \label{tab:architectures}
+  \begin{tabular}{ll}
+    \toprule
+    Discriminateur $D$ & Générateur $G$ \\
+    \midrule
+    % TODO
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Détails d'entraînement}
+\label{subsec:entrainement}
+% TODO : optimiseur, taux d'apprentissage, taille de batch, nombre d'epochs,
+% alternance d'un pas sur D et d'un pas sur G, calcul stable des entropies
+% (log_softmax), graines (3 tirages d'étiquettes x 3 graines d'entraînement).
+
+\subsection{Différences avec l'article original}
+\label{subsec:differences}
+% TODO : Adam au lieu de SMORMS3, 10 epochs, écart-type du bruit,
+% entropie sous bruit (annexe D) non implémentée, Upsample au lieu du
+% perforated up-sampling, 9 exécutions au lieu de 10 tirages.
+
+% ======================================================================
+\section{Baseline : réseau entraîné sur uniquement 100 exemples}
+\label{sec:baseline}
+% ======================================================================
+
+\subsection{Modèle}
+% TODO : même réseau que le discriminateur de CatGAN (BatchNorm + bruit),
+% pour que la comparaison mesure uniquement l'apport des données non étiquetées.
+
+\subsection{Entraînement}
+% TODO : entropie croisée, Adam (lr 1e-3), StepLR, 1\,000 epochs,
+% mêmes graines que CatGAN.
+
+\subsection{Résultat de la baseline}
+% TODO : accuracy moyenne ± écart-type (peut aussi être donnée seulement
+% dans la section Résultats).
+
+% ======================================================================
+\section{Résultats obtenus}
+\label{sec:resultats}
+% ======================================================================
+
+Les deux méthodes sont évaluées selon le même protocole : 3 tirages des
+100 images étiquetées (graines d'échantillonnage 0, 1, 2) croisés avec
+3 graines d'entraînement (3, 4, 5), soit 9 exécutions par méthode.
+Pour une même paire de graines, la baseline et CatGAN voient exactement les
+mêmes 100 images étiquetées, ce qui permet de les comparer exécution par
+exécution. Le nombre d'epochs est fixé à l'avance et l'accuracy de test
+n'est calculée qu'une seule fois, à la fin de chaque entraînement.
+Les expériences ont été menées sur un GPU NVIDIA GeForce RTX 4060 (portable) :
+une exécution dure environ 7~secondes pour la baseline et 3~minutes pour CatGAN.
+
+% ----------------------------------------------------------------------
+\subsection{Comparaison baseline / CatGAN}
+\label{subsec:comparaison}
+% ----------------------------------------------------------------------
+
+Le tableau~\ref{tab:resultats} et la figure~\ref{fig:acc} résument les
+résultats. CatGAN atteint une accuracy de test moyenne de
+\textbf{95,68\,\%}, contre 91,42\,\% pour la baseline : l'erreur passe de
+8,58\,\% à 4,32\,\%, soit une réduction de moitié. Les 59\,900 images non
+étiquetées apportent donc une information utile au classifieur, alors que
+celui-ci a exactement la même architecture dans les deux cas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Accuracy et erreur sur le jeu de test (10\,000 images),
+  moyenne $\pm$ écart-type sur 9 exécutions. Les deux dernières lignes sont
+  reprises du tableau~2 de~\cite{springenberg2016}, où les résultats sont
+  moyennés sur 10 tirages des étiquettes.}
+  \label{tab:resultats}
+  \begin{tabular}{lcc}
+    \toprule
+    Méthode & Accuracy de test (\%) & Erreur (\%) \\
+    \midrule
+    Baseline (supervisé, 100 étiquettes)         & 91,42 $\pm$ 1,00 & 8,58 \\
+    \textbf{CatGAN (semi-supervisé)}              & \textbf{95,68 $\pm$ 2,63} & \textbf{4,32} \\
+    \midrule
+    Small-CNN, supervisé~\cite{rasmus2015}        & 93,57 $\pm$ 0,84 & 6,43 \\
+    Conv-CatGAN, article original~\cite{springenberg2016} & 98,61 $\pm$ 0,28 & 1,39 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le tableau~\ref{tab:par_execution} détaille chaque exécution. Le gain moyen,
+calculé exécution par exécution, est de $+4{,}25$ points. Il dépasse
+2,5 points dans 7 cas sur 9 et atteint $+8{,}00$ points au maximum.
+La meilleure exécution de CatGAN obtient 98,30\,\%, très proche du résultat
+de l'article.
+
+% Figure 1 et tableau 3 côte à côte, juste après le paragraphe qui les présente
+\begin{figure}[H]
+  % [b] : les deux blocs sont alignés par le bas, donc les légendes aussi
+  \begin{minipage}[b]{0.36\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{acc_comparison.png}
+    \captionof{figure}{Accuracy de test de la baseline et de CatGAN
+    (moyenne et écart-type sur les 9 exécutions).}
+    \label{fig:acc}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.6\textwidth}
+  \centering
+  {\small
+  \begin{tabular}{ccccc}
+    \toprule
+    Éch. & Entr. & Baseline & CatGAN & Gain \\
+    \midrule
+    0 & 3 & 92,51 & \textit{91,53} & \textit{$-$0,98} \\
+    0 & 4 & 92,48 & 97,47 & $+$4,99 \\
+    0 & 5 & 93,07 & 98,30 & $+$5,23 \\
+    1 & 3 & 90,85 & 96,58 & $+$5,73 \\
+    1 & 4 & 90,15 & \textit{92,78} & \textit{$+$2,63} \\
+    1 & 5 & 90,81 & 97,41 & $+$6,60 \\
+    2 & 3 & 90,15 & 98,15 & $+$8,00 \\
+    2 & 4 & 91,21 & 97,05 & $+$5,84 \\
+    2 & 5 & 91,57 & \textit{91,82} & \textit{$+$0,25} \\
+    \midrule
+    \multicolumn{2}{c}{Moyenne} & 91,42 & 95,68 & $+$4,25 \\
+    \bottomrule
+  \end{tabular}}
+  \captionof{table}{Accuracy de test (\%) de chaque exécution.
+  Éch.~: graine d'échantillonnage ; Entr.~: graine d'entraînement.
+  En italique : les trois exécutions de CatGAN qui n'améliorent pas, ou peu,
+  la baseline.}
+  \label{tab:par_execution}
+  \end{minipage}
+\end{figure}
+
+\paragraph{Une distribution bimodale.}
+L'écart-type de CatGAN (2,63 points) est bien plus grand que celui de la
+baseline (1,00 point). Il ne s'agit pas d'une dispersion régulière autour de
+la moyenne : les résultats forment deux groupes nets. Six exécutions
+obtiennent $97{,}49 \pm 0{,}59$\,\%, tandis que les trois autres plafonnent
+à $92{,}04 \pm 0{,}53$\,\%, soit à peine mieux que la baseline. La médiane
+(97,05\,\%) représente donc mieux le comportement typique de la méthode que
+la moyenne. Les trois exécutions moins bonnes correspondent chacune à un
+tirage d'étiquettes différent (0, 1, 2) et à une graine d'entraînement
+différente (3, 4, 5) : l'échec n'est donc lié ni à un jeu de 100 images
+particulier, ni à une initialisation particulière.
+
+\paragraph{La baseline.}
+La baseline atteint 100\,\% d'accuracy sur ses 100 images d'entraînement
+(perte finale de 0,001) : elle mémorise parfaitement les exemples étiquetés,
+mais ne généralise qu'à 91,42\,\%. Ce résultat est du même ordre que le
+Small-CNN supervisé rapporté dans~\cite{springenberg2016} (93,57\,\%).
+Il faut noter que la baseline utilise le même réseau que le discriminateur
+de CatGAN, avec BatchNorm et bruit gaussien. Ces deux éléments régularisent
+aussi l'apprentissage supervisé : lors d'un essai préliminaire sans BatchNorm
+ni bruit (une seule exécution), la baseline n'atteignait que 85,2\,\%.
+Le choix d'une baseline avec la même architecture rend la comparaison plus
+exigeante pour CatGAN, mais elle mesure uniquement l'apport des données non
+étiquetées.
+
+% ----------------------------------------------------------------------
+\subsection{Dynamique d'entraînement de CatGAN}
+\label{subsec:entropies}
+% ----------------------------------------------------------------------
+
+La figure~\ref{fig:entropies} montre l'évolution des quatre entropies qui
+composent les objectifs~\eqref{eq:loss_d} et~\eqref{eq:loss_g}, moyennées
+sur les 9 exécutions. L'entraînement est stable : les courbes sont presque
+identiques d'une exécution à l'autre (écart-type inférieur à 0,03 à la
+dernière epoch) et aucune valeur aberrante n'apparaît.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{entropy_curves.png}
+  \caption{Évolution des entropies au cours de l'entraînement de CatGAN
+  (moyenne sur les 9 exécutions, en nats). La ligne pointillée indique la
+  valeur maximale $\log 10 \approx 2{,}303$.}
+  \label{fig:entropies}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Entropie conditionnelle des vraies images} ($H_{\text{real}}$).
+  Elle chute de 0,62 à 0,21 dès la deuxième epoch, puis se stabilise autour
+  de 0,06. Le discriminateur devient très confiant sur les images réelles :
+  chaque image non étiquetée est attribuée nettement à une classe.
+
+  \item \textbf{Entropie marginale des vraies images} ($H_{\text{marg,real}}$).
+  Elle reste à 2,26, légèrement en dessous du maximum $\log 10 \approx 2{,}30$.
+  Cet écart est attendu : l'entropie marginale est estimée sur des batchs de
+  100 images, dont les classes ne sont jamais exactement équilibrées. Pour le
+  vérifier, nous avons tiré au hasard 20\,000 batchs de 100 images de MNIST et
+  calculé l'entropie de la distribution de leurs vraies classes, ce qui
+  correspond à l'entropie marginale d'un classifieur parfait : on obtient
+  $2{,}255 \pm 0{,}022$. Si deux classes (par exemple 4 et 9) étaient
+  fusionnées en une seule, la même simulation donnerait
+  $2{,}124 \pm 0{,}034$. La valeur observée est donc compatible avec un
+  classifieur qui utilise les 10 classes de façon équilibrée, sans
+  effondrement vers quelques classes. En revanche, elle ne dit rien de la
+  justesse des prédictions : un classifieur qui échangerait les classes 4 et
+  9 aurait la même entropie marginale ($2{,}256$).
+
+  \item \textbf{Entropie conditionnelle des images générées} ($H_{\text{fake}}$).
+  Elle augmente de 2,08 à environ 2,23, proche du maximum. Le discriminateur
+  reste donc très incertain sur les images produites par le générateur, ce
+  qui est exactement ce que lui demande son objectif. Le générateur, qui
+  cherche au contraire à faire baisser cette entropie, n'y parvient pas : le
+  discriminateur domine le jeu adverse.
+
+  \item \textbf{Entropie marginale des images générées} ($H_{\text{marg,fake}}$).
+  Elle vaut 2,302, pratiquement le maximum. Cette valeur doit être interprétée
+  avec prudence : comme les prédictions sur chaque image générée sont déjà
+  presque uniformes ($H_{\text{fake}} \approx 2{,}23$), leur moyenne l'est
+  forcément aussi. Elle ne prouve donc pas à elle seule que le générateur
+  couvre toutes les classes. La diversité des images générées est vérifiée
+  visuellement dans la section~\ref{subsec:samples}.
+\end{itemize}
+
+Enfin, les entropies ne permettent pas de distinguer les exécutions réussies
+des trois exécutions moins bonnes. À la dernière epoch, ces dernières ont une
+entropie $H_{\text{real}}$ à peine plus élevée (0,068 contre 0,056) et une
+entropie $H_{\text{fake}}$ à peine plus faible (2,21 contre 2,24) ; ces
+différences sont trop petites, sur trois exécutions seulement, pour servir de
+critère.
+
+% ----------------------------------------------------------------------
+\subsection{Images générées}
+\label{subsec:samples}
+% ----------------------------------------------------------------------
+
+La figure~\ref{fig:samples} montre des images produites par le générateur
+au cours d'une exécution, toujours à partir du même bruit $z$. Après une
+seule epoch, les images ont déjà la forme de traits blancs sur fond noir,
+mais beaucoup restent difficiles à reconnaître. À l'epoch~5, la plupart
+ressemblent à des chiffres lisibles, et à l'epoch~10 on reconnaît clairement
+des chiffres variés (0, 1, 2, 3, 6, 7, 8, 9, \ldots), avec des styles
+d'écriture différents. Certaines images restent déformées ou ambiguës, ce qui
+est cohérent avec l'entropie élevée du discriminateur sur les images
+générées. Le générateur ne s'effondre pas sur un seul mode : les 64 images
+sont toutes différentes.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.3\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{samples/s0_t5/epoch_001.png}
+    \caption{Epoch 1}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.3\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{samples/s0_t5/epoch_005.png}
+    \caption{Epoch 5}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.3\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{samples/s0_t5/epoch_010.png}
+    \caption{Epoch 10}
+  \end{subfigure}
+  \caption{Images générées à partir d'un même bruit fixe $z$ au cours de
+  l'entraînement (graine d'échantillonnage 0, graine d'entraînement 5,
+  accuracy de test finale 98,30\,\%).}
+  \label{fig:samples}
+\end{figure}
+
+La qualité des images générées ne permet pas non plus d'expliquer les
+mauvaises exécutions : pour l'exécution à 91,53\,\% (graines 0 et 3), les
+images de l'epoch~10 sont aussi lisibles et variées que celles de la
+figure~\ref{fig:samples}. Un bon générateur ne garantit donc pas un bon
+classifieur.
+
+% ----------------------------------------------------------------------
+\subsection{Discussion}
+\label{subsec:discussion}
+% ----------------------------------------------------------------------
+
+\paragraph{Origine possible des exécutions moins bonnes.}
+Dans CatGAN, les termes d'entropie poussent le discriminateur à regrouper
+les images non étiquetées en 10 groupes nets et équilibrés, et seules les 100
+images étiquetées indiquent quel groupe correspond à quel chiffre. Les trois
+exécutions moins bonnes ont la même entropie marginale que les autres
+(2,261). Cela exclut que deux chiffres entiers aient été fusionnés dans un
+même groupe : d'après la simulation de la section~\ref{subsec:entropies},
+une telle fusion ferait descendre cette entropie vers 2,12. Une explication
+plus plausible est que les groupes restent équilibrés mais ne correspondent
+pas exactement aux chiffres : par exemple, une partie des 4 serait rangée
+avec les 9 et inversement, ce qui ne change pas les proportions des classes.
+Une erreur de ce type touche d'un coup une partie entière du jeu de test, ce
+qui expliquerait la forme des résultats :
+un écart presque constant d'environ 5,5 points entre les deux groupes
+d'exécutions, plutôt qu'une dégradation progressive. Cette hypothèse n'a pas
+été vérifiée ; il faudrait calculer la matrice de confusion des trois
+exécutions concernées, ce qui demande de les relancer car les modèles n'ont
+pas été sauvegardés.
+
+\paragraph{Écart avec l'article original.}
+Notre moyenne (95,68\,\%) reste inférieure aux 98,61\,\% de l'article,
+mais les six exécutions réussies ($97{,}49$\,\% en moyenne, jusqu'à
+98,30\,\%) s'en approchent. L'écart vient donc surtout des trois exécutions
+qui échouent. Plusieurs différences d'implémentation peuvent y contribuer
+(voir section~\ref{subsec:differences}) : un entraînement court (10 epochs),
+l'optimiseur Adam au lieu de SMORMS3, un bruit gaussien d'écart-type 0,1
+alors que l'article utilise 0,3 pour la version entièrement connectée, et le
+calcul des entropies sous bruit de l'annexe~D de l'article, qui n'a pas été
+implémenté. L'effet de chacun de ces choix n'a pas été mesuré séparément.
+
+\paragraph{Validité de l'évaluation.}
+Aucun hyperparamètre n'a été choisi en fonction de l'accuracy de test des
+exécutions finales : le nombre d'epochs et les autres réglages ont été fixés
+avant de lancer les 9 exécutions, et le jeu de test n'est évalué qu'à la fin.
+Il faut toutefois signaler que des essais préliminaires, réalisés pendant le
+développement, affichaient l'accuracy de test à chaque epoch ; ils ont pu
+influencer indirectement certains choix, comme la durée d'entraînement.
+Enfin, 9 exécutions issues de 3 tirages d'étiquettes restent un échantillon
+réduit : avec une distribution bimodale, la moyenne obtenue dépend fortement
+du nombre d'exécutions qui échouent.
+
+% ======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ======================================================================
+% TODO : résumé, limites, pistes (entraînement plus long, matrice de
+% confusion pour les exécutions moins bonnes, bruit 0.3, SMORMS3, ...).
+
+% ======================================================================
+% Références
+% ======================================================================
+\begin{thebibliography}{9}
+
+\bibitem{springenberg2016}
+J.~T. Springenberg.
+\newblock Unsupervised and semi-supervised learning with categorical
+  generative adversarial networks.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2016.
+\newblock arXiv:1511.06390.
+
+\bibitem{goodfellow2014}
+I.~Goodfellow, J.~Pouget-Abadie, M.~Mirza, B.~Xu, D.~Warde-Farley, S.~Ozair,
+  A.~Courville, Y.~Bengio.
+\newblock Generative adversarial nets.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2014.
+
+\bibitem{ioffe2015}
+S.~Ioffe, C.~Szegedy.
+\newblock Batch normalization: Accelerating deep network training by reducing
+  internal covariate shift.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2015.
+
+\bibitem{lecun1998}
+Y.~LeCun, L.~Bottou, Y.~Bengio, P.~Haffner.
+\newblock Gradient-based learning applied to document recognition.
+\newblock \emph{Proceedings of the IEEE}, 86(11):2278--2324, 1998.
+
+\bibitem{kingma2015}
+D.~P. Kingma, J.~Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2015.
+
+\bibitem{rasmus2015}
+A.~Rasmus, H.~Valpola, M.~Honkala, M.~Berglund, T.~Raiko.
+\newblock Semi-supervised learning with ladder networks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2015.
+
+% TODO : ajouter les autres références citées (par ex. Rasmus et al. 2015,
+% Ladder Networks ; Oliver et al. 2018, évaluation réaliste du semi-supervisé).
+
+\end{thebibliography}
+
+% ======================================================================
+\appendix
+\section{Code commenté}
+\label{sec:annexe_code}
+% ======================================================================
+% Les fichiers sont inclus directement depuis le dossier du projet (..),
+% le rapport reste donc à jour si le code change.
+
+\subsection{\texttt{config.py} -- hyperparamètres}
+\lstinputlisting{../config.py}
+
+\subsection{\texttt{prepare\_dataset.py} -- données}
+\lstinputlisting{../prepare_dataset.py}
+
+\subsection{\texttt{model.py} -- architectures}
+\lstinputlisting{../model.py}
+
+\subsection{\texttt{train.py} -- entraînement et fonctions de perte}
+\lstinputlisting{../train.py}
+
+\subsection{\texttt{utils.py} -- utilitaires et figures}
+\lstinputlisting{../utils.py}
+
+\subsection{\texttt{main.py} -- point d'entrée}
+\lstinputlisting{../main.py}
+
+\end{document}
