@@ -177,7 +177,6 @@ INPUT .\rapport.out
 OUTPUT rapport.out
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmr17.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmr8.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmr10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmbx10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
@@ -280,6 +279,18 @@ INPUT ..\figures\samples\s0_t5\epoch_010.png
 INPUT ..\figures\samples\s0_t5\epoch_010.png
 INPUT ..\figures\samples\s0_t5\epoch_010.png
 INPUT ..\figures\samples\s0_t5\epoch_010.png
+INPUT ..\figures\confusion\s0_t3.png
+INPUT ..\figures\confusion\s0_t3.png
+INPUT ..\figures\confusion\s0_t3.png
+INPUT ..\figures\confusion\s0_t3.png
+INPUT ..\figures\confusion\s0_t3.png
+INPUT ..\figures\confusion\s0_t3.png
+INPUT ..\figures\confusion\s0_t5.png
+INPUT ..\figures\confusion\s0_t5.png
+INPUT ..\figures\confusion\s0_t5.png
+INPUT ..\figures\confusion\s0_t5.png
+INPUT ..\figures\confusion\s0_t5.png
+INPUT ..\figures\confusion\s0_t5.png
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\lm\ec-lmtk10.tfm
 INPUT ..\config.py

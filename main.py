@@ -37,7 +37,8 @@ def main():
 
     train_baseline()
     train_cat_gan()
-    make_plots(cfg.train.results_dir, cfg.train.fig_dir, cfg.data.num_classes)
+    make_plots(cfg.train.results_dir, cfg.train.fig_dir, cfg.data.num_classes,
+               cfg.data.sampling_seeds, cfg.train.train_random_seeds)
 
 
 if __name__ == "__main__":

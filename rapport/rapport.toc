@@ -22,14 +22,14 @@
 \contentsline {subsection}{\numberline {4.2}Dynamique d'entraînement de CatGAN}{4}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Images générées}{5}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Discussion}{5}{subsection.4.4}%
-\contentsline {paragraph}{Origine possible des exécutions moins bonnes.}{5}{section*.9}%
-\contentsline {paragraph}{Écart avec l'article original.}{6}{section*.10}%
-\contentsline {paragraph}{Validité de l'évaluation.}{6}{section*.11}%
-\contentsline {section}{\numberline {5}Conclusion}{6}{section.5}%
-\contentsline {section}{\numberline {A}Code commenté}{6}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}\texttt {config.py} -- hyperparamètres}{6}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}\texttt {prepare\_dataset.py} -- données}{7}{subsection.A.2}%
-\contentsline {subsection}{\numberline {A.3}\texttt {model.py} -- architectures}{9}{subsection.A.3}%
-\contentsline {subsection}{\numberline {A.4}\texttt {train.py} -- entraînement et fonctions de perte}{10}{subsection.A.4}%
-\contentsline {subsection}{\numberline {A.5}\texttt {utils.py} -- utilitaires et figures}{15}{subsection.A.5}%
-\contentsline {subsection}{\numberline {A.6}\texttt {main.py} -- point d'entrée}{18}{subsection.A.6}%
+\contentsline {paragraph}{Origine des exécutions moins bonnes.}{5}{section*.9}%
+\contentsline {paragraph}{Écart avec l'article original.}{6}{section*.11}%
+\contentsline {paragraph}{Validité de l'évaluation.}{7}{section*.12}%
+\contentsline {section}{\numberline {5}Conclusion}{7}{section.5}%
+\contentsline {section}{\numberline {A}Code commenté}{7}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}\texttt {config.py} -- hyperparamètres}{7}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}\texttt {prepare\_dataset.py} -- données}{8}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}\texttt {model.py} -- architectures}{10}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}\texttt {train.py} -- entraînement et fonctions de perte}{11}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}\texttt {utils.py} -- utilitaires et figures}{16}{subsection.A.5}%
+\contentsline {subsection}{\numberline {A.6}\texttt {main.py} -- point d'entrée}{20}{subsection.A.6}%

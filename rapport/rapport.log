@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.13)  1 DEC 2026 20:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.13)  2 DEC 2026 12:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -553,7 +553,7 @@ File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
  [1
 
 {C:/Users/congt/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] [2{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}]
-<../figures/acc_comparison.png, id=180, 289.08pt x 289.08pt>
+<../figures/acc_comparison.png, id=179, 289.08pt x 289.08pt>
 File: ../figures/acc_comparison.png Graphic file (type png)
 <use ../figures/acc_comparison.png>
 Package pdftex.def Info: ../figures/acc_comparison.png  used on input line 221.
@@ -565,35 +565,45 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 230.
  [3 <../figures/acc_comparison.png>]
-<../figures/entropy_curves.png, id=198, 578.16pt x 289.08pt>
+<../figures/entropy_curves.png, id=197, 578.16pt x 289.08pt>
 File: ../figures/entropy_curves.png Graphic file (type png)
 <use ../figures/entropy_curves.png>
 Package pdftex.def Info: ../figures/entropy_curves.png  used on input line 293.
 (pdftex.def)             Requested size: 386.96027pt x 193.47968pt.
  [4 <../figures/entropy_curves.png>]
-<../figures/samples/s0_t5/epoch_001.png, id=207, 242.9075pt x 242.9075pt>
+<../figures/samples/s0_t5/epoch_001.png, id=208, 242.9075pt x 242.9075pt>
 File: ../figures/samples/s0_t5/epoch_001.png Graphic file (type png)
 <use ../figures/samples/s0_t5/epoch_001.png>
-Package pdftex.def Info: ../figures/samples/s0_t5/epoch_001.png  used on input line 364.
+Package pdftex.def Info: ../figures/samples/s0_t5/epoch_001.png  used on input line 371.
 (pdftex.def)             Requested size: 136.57462pt x 136.57211pt.
-<../figures/samples/s0_t5/epoch_005.png, id=208, 242.9075pt x 242.9075pt>
+<../figures/samples/s0_t5/epoch_005.png, id=209, 242.9075pt x 242.9075pt>
 File: ../figures/samples/s0_t5/epoch_005.png Graphic file (type png)
 <use ../figures/samples/s0_t5/epoch_005.png>
-Package pdftex.def Info: ../figures/samples/s0_t5/epoch_005.png  used on input line 370.
+Package pdftex.def Info: ../figures/samples/s0_t5/epoch_005.png  used on input line 377.
 (pdftex.def)             Requested size: 136.57462pt x 136.57211pt.
-<../figures/samples/s0_t5/epoch_010.png, id=209, 242.9075pt x 242.9075pt>
+<../figures/samples/s0_t5/epoch_010.png, id=210, 242.9075pt x 242.9075pt>
 File: ../figures/samples/s0_t5/epoch_010.png Graphic file (type png)
 <use ../figures/samples/s0_t5/epoch_010.png>
-Package pdftex.def Info: ../figures/samples/s0_t5/epoch_010.png  used on input line 376.
+Package pdftex.def Info: ../figures/samples/s0_t5/epoch_010.png  used on input line 383.
 (pdftex.def)             Requested size: 136.57462pt x 136.57211pt.
- [5 <../figures/samples/s0_t5/epoch_001.png (PNG copy)> <../figures/samples/s0_t5/epoch_005.png (PNG copy)> <../figures/samples/s0_t5/epoch_010.png (PNG copy)>]
+<../figures/confusion/s0_t3.png, id=214, 361.35pt x 361.35pt>
+File: ../figures/confusion/s0_t3.png Graphic file (type png)
+<use ../figures/confusion/s0_t3.png>
+Package pdftex.def Info: ../figures/confusion/s0_t3.png  used on input line 417.
+(pdftex.def)             Requested size: 218.51521pt x 218.51543pt.
+<../figures/confusion/s0_t5.png, id=215, 361.35pt x 361.35pt>
+File: ../figures/confusion/s0_t5.png Graphic file (type png)
+<use ../figures/confusion/s0_t5.png>
+Package pdftex.def Info: ../figures/confusion/s0_t5.png  used on input line 423.
+(pdftex.def)             Requested size: 218.51521pt x 218.51543pt.
+ [5 <../figures/samples/s0_t5/epoch_001.png (PNG copy)> <../figures/samples/s0_t5/epoch_005.png (PNG copy)> <../figures/samples/s0_t5/epoch_010.png (PNG copy)>] [6 <../figures/confusion/s0_t3.png> <../figures/confusion/s0_t5.png>]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 496.
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 497.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 547.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 548.
  (../config.py
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1.
- [6]) (../prepare_dataset.py [7] [8]) (../model.py [9]) (../train.py [10] [11] [12] [13] [14]) (../utils.py [15] [16] [17]) (../main.py [18]) [19] (rapport.aux)
+ [7]) (../prepare_dataset.py [8] [9]) (../model.py [10]) (../train.py [11] [12] [13] [14] [15]) (../utils.py [16] [17] [18] [19]) (../main.py [20]) [21] (rapport.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-07-20>
@@ -602,17 +612,17 @@ Package rerunfilecheck Info: File `rapport.out' has not changed.
 (rerunfilecheck)             Checksum: 385B6BA2115AA29511E8FA885567DE8C;5421.
  ) 
 Here is how much of TeX's memory you used:
- 17593 strings out of 467501
- 276318 string characters out of 5418659
- 1517847 words of memory out of 5000000
- 45795 multiletter control sequences out of 15000+600000
- 704939 words of font info for 94 fonts, out of 8000000 for 9000
+ 17689 strings out of 467501
+ 278023 string characters out of 5418659
+ 1547847 words of memory out of 5000000
+ 45836 multiletter control sequences out of 15000+600000
+ 701947 words of font info for 93 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  74i,10n,79p,450b,2160s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtt9.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
-Output written on rapport.pdf (19 pages, 747863 bytes).
+Output written on rapport.pdf (21 pages, 872818 bytes).
 PDF statistics:
- 1249 PDF objects out of 1440 (max. 8388607)
- 794 named destinations out of 1000 (max. 500000)
- 258 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1327 PDF objects out of 1440 (max. 8388607)
+ 849 named destinations out of 1000 (max. 500000)
+ 268 words of extra memory for PDF output out of 10000 (max. 10000000)
 

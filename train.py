@@ -3,11 +3,12 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 import numpy as np
 import os
+from sklearn.metrics import confusion_matrix
 
 from config import cfg
 from model import Discriminator, Generator
 from prepare_dataset import build_dataset
-from utils import seed_everything, get_logger, save_json, save_generated_samples, make_plots, ENTROPY_KEYS
+from utils import seed_everything, get_logger, save_json, save_generated_samples, ENTROPY_KEYS
 
 baseline_logger = get_logger(name="baseline", log_dir=cfg.train.log_dir)
 gan_logger = get_logger(name="catgan", log_dir=cfg.train.log_dir)
@@ -171,6 +172,7 @@ def train_cat_gan() -> None:
     """
     all_test_acc = []
     all_history = []  # Historique des entropies, une entrée par graine
+    all_cm = []  # Matrices de confusion pour tous les graines
     
     # Fixe la graine du modèle et la graine d'échantillonnage des données
     for samp_seed in cfg.data.sampling_seeds:
@@ -253,12 +255,14 @@ def train_cat_gan() -> None:
                 
                 for key, val in zip(ENTROPY_KEYS, [H_marg_real, H_marg_fake, H_real, H_fake]):
                     history[key].append(val)
-                if (epoch + 1) in cfg.train.sample_epochs or (epoch + 1) == cfg.train.gan_epochs:
-                    save_generated_samples(gen, fixed_z, os.path.join(cfg.train.fig_dir, "samples", f"s{samp_seed}_t{train_seed}", f"epoch_{epoch + 1:03d}.png"))
+                if (epoch + 1) in cfg.train.sample_epochs or (epoch + 1) == cfg.train.gan_epochs:  # Sauvegarder les images générées
+                    save_generated_samples(gen, fixed_z, os.path.join(
+                        cfg.train.fig_dir, "samples", f"s{samp_seed}_t{train_seed}", f"epoch_{epoch + 1:03d}.png"))
                 
             # Évaluation sur le test
             disc.eval()
             test_correct = 0
+            cm = np.zeros((cfg.data.num_classes, cfg.data.num_classes), dtype=int)
             with torch.no_grad():
                 for test_batch in test_loader:
                     test_img, test_label = test_batch["image"].to(cfg.train.device), test_batch["label"].to(cfg.train.device)
@@ -267,14 +271,19 @@ def train_cat_gan() -> None:
                     test_probs = F.softmax(test_logits, dim=-1)
                     test_pred = torch.argmax(test_probs, dim=-1)
                     test_correct += (test_pred == test_label).sum().item()
+                    
+                    batch_cm = confusion_matrix(test_label.cpu(), test_pred.cpu(), labels=range(cfg.data.num_classes))
+                    cm += batch_cm
                 
             test_acc = test_correct / len(test_ds)
             all_test_acc.append(test_acc)
             all_history.append(history)
+            all_cm.append(cm.tolist())
             gan_logger.info(f"Test accuracy: {test_acc:.3f}")
 
     # Affiche la moyenne et l'écart-type de l'acc de test sur toutes les graines
     gan_logger.info(f"Test accuracy mean: {np.mean(all_test_acc):.4f}, std: {np.std(all_test_acc):.4f}")
     save_json(all_test_acc, os.path.join(cfg.train.results_dir, "catgan_acc.json"))
     save_json(all_history, os.path.join(cfg.train.results_dir, "catgan_history.json"))
+    save_json(all_cm, os.path.join(cfg.train.results_dir, "catgan_cm.json"))
     

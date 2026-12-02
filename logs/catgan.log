@@ -110,3 +110,115 @@
 [2026-12-01 12:53:47] [INFO] Epoch 10 | L_D: -4.369, L_G: -0.112, L_CE: 0.005, H_marg_real: 2.263, H_marg_fake: 2.301, H_real: 0.071, H_fake: 2.190
 [2026-12-01 12:53:48] [INFO] Test accuracy: 0.918
 [2026-12-01 12:53:48] [INFO] Test accuracy mean: 0.9568, std: 0.0263
+[2026-12-02 11:47:47] [INFO] Length of labeled train data: 100, unlabeled train data: 59900, test data: 10000
+[2026-12-02 11:47:47] [INFO] Train seed: 3, sampling seed: 0
+[2026-12-02 11:48:04] [INFO] Epoch 1 | L_D: -3.634, L_G: -0.211, L_CE: 0.108, H_marg_real: 2.276, H_marg_fake: 2.300, H_real: 0.618, H_fake: 2.089
+[2026-12-02 11:48:21] [INFO] Epoch 2 | L_D: -4.206, L_G: -0.148, L_CE: 0.006, H_marg_real: 2.266, H_marg_fake: 2.302, H_real: 0.203, H_fake: 2.154
+[2026-12-02 11:48:40] [INFO] Epoch 3 | L_D: -4.321, L_G: -0.110, L_CE: 0.003, H_marg_real: 2.263, H_marg_fake: 2.302, H_real: 0.128, H_fake: 2.192
+[2026-12-02 11:48:57] [INFO] Epoch 4 | L_D: -4.370, L_G: -0.098, L_CE: 0.003, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.092, H_fake: 2.204
+[2026-12-02 11:49:15] [INFO] Epoch 5 | L_D: -4.364, L_G: -0.100, L_CE: 0.004, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.092, H_fake: 2.202
+[2026-12-02 11:49:33] [INFO] Epoch 6 | L_D: -4.413, L_G: -0.074, L_CE: 0.001, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.067, H_fake: 2.228
+[2026-12-02 11:49:51] [INFO] Epoch 7 | L_D: -4.349, L_G: -0.121, L_CE: 0.002, H_marg_real: 2.262, H_marg_fake: 2.301, H_real: 0.087, H_fake: 2.180
+[2026-12-02 11:50:08] [INFO] Epoch 8 | L_D: -4.342, L_G: -0.113, L_CE: 0.005, H_marg_real: 2.261, H_marg_fake: 2.301, H_real: 0.093, H_fake: 2.188
+[2026-12-02 11:50:26] [INFO] Epoch 9 | L_D: -4.419, L_G: -0.071, L_CE: 0.002, H_marg_real: 2.260, H_marg_fake: 2.302, H_real: 0.067, H_fake: 2.231
+[2026-12-02 11:50:45] [INFO] Epoch 10 | L_D: -4.434, L_G: -0.068, L_CE: 0.002, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.057, H_fake: 2.234
+[2026-12-02 11:50:45] [INFO] Test accuracy: 0.915
+[2026-12-02 11:50:45] [INFO] Train seed: 4, sampling seed: 0
+[2026-12-02 11:51:03] [INFO] Epoch 1 | L_D: -3.616, L_G: -0.235, L_CE: 0.104, H_marg_real: 2.276, H_marg_fake: 2.300, H_real: 0.621, H_fake: 2.065
+[2026-12-02 11:51:20] [INFO] Epoch 2 | L_D: -4.176, L_G: -0.173, L_CE: 0.006, H_marg_real: 2.267, H_marg_fake: 2.302, H_real: 0.214, H_fake: 2.129
+[2026-12-02 11:51:38] [INFO] Epoch 3 | L_D: -4.344, L_G: -0.105, L_CE: 0.002, H_marg_real: 2.264, H_marg_fake: 2.302, H_real: 0.114, H_fake: 2.197
+[2026-12-02 11:51:59] [INFO] Epoch 4 | L_D: -4.500, L_G: -0.023, L_CE: 0.000, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.040, H_fake: 2.279
+[2026-12-02 11:52:32] [INFO] Epoch 5 | L_D: -4.514, L_G: -0.017, L_CE: 0.000, H_marg_real: 2.259, H_marg_fake: 2.302, H_real: 0.030, H_fake: 2.286
+[2026-12-02 11:53:05] [INFO] Epoch 6 | L_D: -4.520, L_G: -0.016, L_CE: 0.000, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.027, H_fake: 2.286
+[2026-12-02 11:53:30] [INFO] Epoch 7 | L_D: -4.285, L_G: -0.144, L_CE: 0.008, H_marg_real: 2.261, H_marg_fake: 2.301, H_real: 0.112, H_fake: 2.157
+[2026-12-02 11:54:03] [INFO] Epoch 8 | L_D: -4.435, L_G: -0.063, L_CE: 0.002, H_marg_real: 2.260, H_marg_fake: 2.302, H_real: 0.061, H_fake: 2.239
+[2026-12-02 11:54:36] [INFO] Epoch 9 | L_D: -4.318, L_G: -0.141, L_CE: 0.004, H_marg_real: 2.262, H_marg_fake: 2.301, H_real: 0.095, H_fake: 2.160
+[2026-12-02 11:55:03] [INFO] Epoch 10 | L_D: -4.400, L_G: -0.097, L_CE: 0.002, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.065, H_fake: 2.205
+[2026-12-02 11:55:04] [INFO] Test accuracy: 0.975
+[2026-12-02 11:55:04] [INFO] Train seed: 5, sampling seed: 0
+[2026-12-02 11:55:31] [INFO] Epoch 1 | L_D: -3.632, L_G: -0.223, L_CE: 0.105, H_marg_real: 2.277, H_marg_fake: 2.300, H_real: 0.613, H_fake: 2.077
+[2026-12-02 11:55:55] [INFO] Epoch 2 | L_D: -4.183, L_G: -0.174, L_CE: 0.007, H_marg_real: 2.267, H_marg_fake: 2.302, H_real: 0.205, H_fake: 2.128
+[2026-12-02 11:56:24] [INFO] Epoch 3 | L_D: -4.298, L_G: -0.132, L_CE: 0.003, H_marg_real: 2.265, H_marg_fake: 2.302, H_real: 0.127, H_fake: 2.169
+[2026-12-02 11:56:59] [INFO] Epoch 4 | L_D: -4.322, L_G: -0.130, L_CE: 0.005, H_marg_real: 2.263, H_marg_fake: 2.301, H_real: 0.105, H_fake: 2.172
+[2026-12-02 11:57:30] [INFO] Epoch 5 | L_D: -4.374, L_G: -0.096, L_CE: 0.003, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.085, H_fake: 2.205
+[2026-12-02 11:58:02] [INFO] Epoch 6 | L_D: -4.491, L_G: -0.029, L_CE: 0.002, H_marg_real: 2.259, H_marg_fake: 2.302, H_real: 0.040, H_fake: 2.274
+[2026-12-02 11:58:34] [INFO] Epoch 7 | L_D: -4.411, L_G: -0.074, L_CE: 0.004, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.070, H_fake: 2.228
+[2026-12-02 11:59:01] [INFO] Epoch 8 | L_D: -4.421, L_G: -0.067, L_CE: 0.004, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.070, H_fake: 2.235
+[2026-12-02 11:59:34] [INFO] Epoch 9 | L_D: -4.480, L_G: -0.042, L_CE: 0.001, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.041, H_fake: 2.260
+[2026-12-02 11:59:59] [INFO] Epoch 10 | L_D: -4.446, L_G: -0.057, L_CE: 0.003, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.053, H_fake: 2.245
+[2026-12-02 11:59:59] [INFO] Test accuracy: 0.983
+[2026-12-02 12:00:21] [INFO] Length of labeled train data: 100, unlabeled train data: 59900, test data: 10000
+[2026-12-02 12:00:21] [INFO] Train seed: 3, sampling seed: 1
+[2026-12-02 12:00:55] [INFO] Epoch 1 | L_D: -3.622, L_G: -0.217, L_CE: 0.106, H_marg_real: 2.276, H_marg_fake: 2.300, H_real: 0.627, H_fake: 2.083
+[2026-12-02 12:01:27] [INFO] Epoch 2 | L_D: -4.187, L_G: -0.159, L_CE: 0.007, H_marg_real: 2.266, H_marg_fake: 2.302, H_real: 0.211, H_fake: 2.143
+[2026-12-02 12:02:01] [INFO] Epoch 3 | L_D: -4.335, L_G: -0.101, L_CE: 0.003, H_marg_real: 2.263, H_marg_fake: 2.302, H_real: 0.123, H_fake: 2.201
+[2026-12-02 12:02:34] [INFO] Epoch 4 | L_D: -4.311, L_G: -0.126, L_CE: 0.004, H_marg_real: 2.262, H_marg_fake: 2.301, H_real: 0.116, H_fake: 2.176
+[2026-12-02 12:03:05] [INFO] Epoch 5 | L_D: -4.427, L_G: -0.071, L_CE: 0.002, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.064, H_fake: 2.231
+[2026-12-02 12:03:36] [INFO] Epoch 6 | L_D: -4.307, L_G: -0.134, L_CE: 0.007, H_marg_real: 2.263, H_marg_fake: 2.301, H_real: 0.111, H_fake: 2.167
+[2026-12-02 12:04:05] [INFO] Epoch 7 | L_D: -4.506, L_G: -0.024, L_CE: 0.000, H_marg_real: 2.259, H_marg_fake: 2.302, H_real: 0.032, H_fake: 2.278
+[2026-12-02 12:04:41] [INFO] Epoch 8 | L_D: -4.408, L_G: -0.081, L_CE: 0.002, H_marg_real: 2.260, H_marg_fake: 2.302, H_real: 0.067, H_fake: 2.221
+[2026-12-02 12:05:14] [INFO] Epoch 9 | L_D: -4.325, L_G: -0.121, L_CE: 0.007, H_marg_real: 2.261, H_marg_fake: 2.301, H_real: 0.100, H_fake: 2.180
+[2026-12-02 12:05:34] [INFO] Epoch 10 | L_D: -4.480, L_G: -0.035, L_CE: 0.002, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.043, H_fake: 2.268
+[2026-12-02 12:05:34] [INFO] Test accuracy: 0.966
+[2026-12-02 12:05:34] [INFO] Train seed: 4, sampling seed: 1
+[2026-12-02 12:05:55] [INFO] Epoch 1 | L_D: -3.615, L_G: -0.232, L_CE: 0.104, H_marg_real: 2.277, H_marg_fake: 2.300, H_real: 0.625, H_fake: 2.068
+[2026-12-02 12:06:30] [INFO] Epoch 2 | L_D: -4.159, L_G: -0.176, L_CE: 0.007, H_marg_real: 2.266, H_marg_fake: 2.302, H_real: 0.222, H_fake: 2.126
+[2026-12-02 12:07:03] [INFO] Epoch 3 | L_D: -4.312, L_G: -0.112, L_CE: 0.004, H_marg_real: 2.263, H_marg_fake: 2.302, H_real: 0.130, H_fake: 2.190
+[2026-12-02 12:07:37] [INFO] Epoch 4 | L_D: -4.315, L_G: -0.122, L_CE: 0.005, H_marg_real: 2.263, H_marg_fake: 2.302, H_real: 0.118, H_fake: 2.179
+[2026-12-02 12:08:12] [INFO] Epoch 5 | L_D: -4.353, L_G: -0.097, L_CE: 0.005, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.104, H_fake: 2.205
+[2026-12-02 12:08:42] [INFO] Epoch 6 | L_D: -4.328, L_G: -0.120, L_CE: 0.007, H_marg_real: 2.263, H_marg_fake: 2.301, H_real: 0.102, H_fake: 2.181
+[2026-12-02 12:09:15] [INFO] Epoch 7 | L_D: -4.425, L_G: -0.058, L_CE: 0.003, H_marg_real: 2.259, H_marg_fake: 2.302, H_real: 0.070, H_fake: 2.244
+[2026-12-02 12:09:45] [INFO] Epoch 8 | L_D: -4.350, L_G: -0.109, L_CE: 0.004, H_marg_real: 2.260, H_marg_fake: 2.302, H_real: 0.090, H_fake: 2.193
+[2026-12-02 12:10:16] [INFO] Epoch 9 | L_D: -4.444, L_G: -0.062, L_CE: 0.002, H_marg_real: 2.259, H_marg_fake: 2.302, H_real: 0.056, H_fake: 2.240
+[2026-12-02 12:10:47] [INFO] Epoch 10 | L_D: -4.369, L_G: -0.105, L_CE: 0.005, H_marg_real: 2.261, H_marg_fake: 2.301, H_real: 0.075, H_fake: 2.196
+[2026-12-02 12:10:47] [INFO] Test accuracy: 0.928
+[2026-12-02 12:10:47] [INFO] Train seed: 5, sampling seed: 1
+[2026-12-02 12:11:14] [INFO] Epoch 1 | L_D: -3.658, L_G: -0.208, L_CE: 0.102, H_marg_real: 2.276, H_marg_fake: 2.300, H_real: 0.607, H_fake: 2.092
+[2026-12-02 12:11:44] [INFO] Epoch 2 | L_D: -4.235, L_G: -0.131, L_CE: 0.005, H_marg_real: 2.266, H_marg_fake: 2.302, H_real: 0.192, H_fake: 2.171
+[2026-12-02 12:12:13] [INFO] Epoch 3 | L_D: -4.345, L_G: -0.098, L_CE: 0.003, H_marg_real: 2.264, H_marg_fake: 2.302, H_real: 0.116, H_fake: 2.204
+[2026-12-02 12:12:47] [INFO] Epoch 4 | L_D: -4.412, L_G: -0.068, L_CE: 0.002, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.082, H_fake: 2.234
+[2026-12-02 12:13:08] [INFO] Epoch 5 | L_D: -4.440, L_G: -0.058, L_CE: 0.001, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.061, H_fake: 2.244
+[2026-12-02 12:13:38] [INFO] Epoch 6 | L_D: -4.427, L_G: -0.069, L_CE: 0.002, H_marg_real: 2.260, H_marg_fake: 2.302, H_real: 0.060, H_fake: 2.232
+[2026-12-02 12:14:12] [INFO] Epoch 7 | L_D: -4.472, L_G: -0.044, L_CE: 0.001, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.045, H_fake: 2.258
+[2026-12-02 12:14:43] [INFO] Epoch 8 | L_D: -4.478, L_G: -0.045, L_CE: 0.001, H_marg_real: 2.260, H_marg_fake: 2.302, H_real: 0.036, H_fake: 2.256
+[2026-12-02 12:15:16] [INFO] Epoch 9 | L_D: -4.537, L_G: -0.008, L_CE: 0.000, H_marg_real: 2.261, H_marg_fake: 2.303, H_real: 0.018, H_fake: 2.295
+[2026-12-02 12:15:48] [INFO] Epoch 10 | L_D: -4.458, L_G: -0.046, L_CE: 0.008, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.045, H_fake: 2.256
+[2026-12-02 12:15:48] [INFO] Test accuracy: 0.974
+[2026-12-02 12:16:07] [INFO] Length of labeled train data: 100, unlabeled train data: 59900, test data: 10000
+[2026-12-02 12:16:07] [INFO] Train seed: 3, sampling seed: 2
+[2026-12-02 12:16:37] [INFO] Epoch 1 | L_D: -3.633, L_G: -0.213, L_CE: 0.109, H_marg_real: 2.276, H_marg_fake: 2.300, H_real: 0.617, H_fake: 2.087
+[2026-12-02 12:17:07] [INFO] Epoch 2 | L_D: -4.214, L_G: -0.146, L_CE: 0.006, H_marg_real: 2.266, H_marg_fake: 2.302, H_real: 0.198, H_fake: 2.156
+[2026-12-02 12:17:37] [INFO] Epoch 3 | L_D: -4.306, L_G: -0.122, L_CE: 0.005, H_marg_real: 2.264, H_marg_fake: 2.302, H_real: 0.129, H_fake: 2.180
+[2026-12-02 12:18:00] [INFO] Epoch 4 | L_D: -4.368, L_G: -0.086, L_CE: 0.003, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.100, H_fake: 2.216
+[2026-12-02 12:18:30] [INFO] Epoch 5 | L_D: -4.385, L_G: -0.095, L_CE: 0.003, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.080, H_fake: 2.207
+[2026-12-02 12:19:01] [INFO] Epoch 6 | L_D: -4.389, L_G: -0.100, L_CE: 0.003, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.070, H_fake: 2.202
+[2026-12-02 12:19:31] [INFO] Epoch 7 | L_D: -4.363, L_G: -0.112, L_CE: 0.004, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.083, H_fake: 2.189
+[2026-12-02 12:19:59] [INFO] Epoch 8 | L_D: -4.500, L_G: -0.027, L_CE: 0.000, H_marg_real: 2.259, H_marg_fake: 2.302, H_real: 0.034, H_fake: 2.275
+[2026-12-02 12:20:29] [INFO] Epoch 9 | L_D: -4.412, L_G: -0.081, L_CE: 0.003, H_marg_real: 2.259, H_marg_fake: 2.302, H_real: 0.063, H_fake: 2.220
+[2026-12-02 12:21:04] [INFO] Epoch 10 | L_D: -4.445, L_G: -0.058, L_CE: 0.004, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.053, H_fake: 2.244
+[2026-12-02 12:21:05] [INFO] Test accuracy: 0.982
+[2026-12-02 12:21:05] [INFO] Train seed: 4, sampling seed: 2
+[2026-12-02 12:21:39] [INFO] Epoch 1 | L_D: -3.596, L_G: -0.245, L_CE: 0.106, H_marg_real: 2.276, H_marg_fake: 2.300, H_real: 0.625, H_fake: 2.054
+[2026-12-02 12:22:12] [INFO] Epoch 2 | L_D: -4.162, L_G: -0.180, L_CE: 0.008, H_marg_real: 2.266, H_marg_fake: 2.302, H_real: 0.216, H_fake: 2.122
+[2026-12-02 12:22:44] [INFO] Epoch 3 | L_D: -4.280, L_G: -0.140, L_CE: 0.006, H_marg_real: 2.264, H_marg_fake: 2.302, H_real: 0.135, H_fake: 2.162
+[2026-12-02 12:23:13] [INFO] Epoch 4 | L_D: -4.470, L_G: -0.042, L_CE: 0.001, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.051, H_fake: 2.261
+[2026-12-02 12:23:45] [INFO] Epoch 5 | L_D: -4.516, L_G: -0.015, L_CE: 0.000, H_marg_real: 2.260, H_marg_fake: 2.302, H_real: 0.032, H_fake: 2.287
+[2026-12-02 12:24:16] [INFO] Epoch 6 | L_D: -4.529, L_G: -0.010, L_CE: 0.000, H_marg_real: 2.261, H_marg_fake: 2.303, H_real: 0.024, H_fake: 2.293
+[2026-12-02 12:24:48] [INFO] Epoch 7 | L_D: -4.267, L_G: -0.154, L_CE: 0.012, H_marg_real: 2.262, H_marg_fake: 2.301, H_real: 0.120, H_fake: 2.147
+[2026-12-02 12:25:19] [INFO] Epoch 8 | L_D: -4.355, L_G: -0.111, L_CE: 0.004, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.089, H_fake: 2.191
+[2026-12-02 12:25:50] [INFO] Epoch 9 | L_D: -4.321, L_G: -0.135, L_CE: 0.005, H_marg_real: 2.262, H_marg_fake: 2.301, H_real: 0.098, H_fake: 2.167
+[2026-12-02 12:26:21] [INFO] Epoch 10 | L_D: -4.385, L_G: -0.095, L_CE: 0.003, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.077, H_fake: 2.206
+[2026-12-02 12:26:22] [INFO] Test accuracy: 0.971
+[2026-12-02 12:26:22] [INFO] Train seed: 5, sampling seed: 2
+[2026-12-02 12:26:52] [INFO] Epoch 1 | L_D: -3.644, L_G: -0.218, L_CE: 0.103, H_marg_real: 2.276, H_marg_fake: 2.300, H_real: 0.609, H_fake: 2.082
+[2026-12-02 12:27:22] [INFO] Epoch 2 | L_D: -4.209, L_G: -0.148, L_CE: 0.007, H_marg_real: 2.266, H_marg_fake: 2.302, H_real: 0.200, H_fake: 2.154
+[2026-12-02 12:27:49] [INFO] Epoch 3 | L_D: -4.346, L_G: -0.098, L_CE: 0.003, H_marg_real: 2.264, H_marg_fake: 2.302, H_real: 0.118, H_fake: 2.204
+[2026-12-02 12:28:15] [INFO] Epoch 4 | L_D: -4.242, L_G: -0.173, L_CE: 0.007, H_marg_real: 2.264, H_marg_fake: 2.301, H_real: 0.138, H_fake: 2.129
+[2026-12-02 12:28:49] [INFO] Epoch 5 | L_D: -4.387, L_G: -0.090, L_CE: 0.002, H_marg_real: 2.262, H_marg_fake: 2.302, H_real: 0.081, H_fake: 2.212
+[2026-12-02 12:29:23] [INFO] Epoch 6 | L_D: -4.369, L_G: -0.092, L_CE: 0.006, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.090, H_fake: 2.210
+[2026-12-02 12:29:56] [INFO] Epoch 7 | L_D: -4.468, L_G: -0.039, L_CE: 0.003, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.053, H_fake: 2.263
+[2026-12-02 12:30:29] [INFO] Epoch 8 | L_D: -4.436, L_G: -0.069, L_CE: 0.002, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.056, H_fake: 2.233
+[2026-12-02 12:31:01] [INFO] Epoch 9 | L_D: -4.510, L_G: -0.024, L_CE: 0.000, H_marg_real: 2.261, H_marg_fake: 2.302, H_real: 0.030, H_fake: 2.278
+[2026-12-02 12:31:33] [INFO] Epoch 10 | L_D: -4.369, L_G: -0.112, L_CE: 0.005, H_marg_real: 2.263, H_marg_fake: 2.301, H_real: 0.071, H_fake: 2.190
+[2026-12-02 12:31:33] [INFO] Test accuracy: 0.918
+[2026-12-02 12:31:33] [INFO] Test accuracy mean: 0.9568, std: 0.0263

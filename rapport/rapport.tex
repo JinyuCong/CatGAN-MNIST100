@@ -316,7 +316,14 @@ dernière epoch) et aucune valeur aberrante n'apparaît.
   classifieur qui utilise les 10 classes de façon équilibrée, sans
   effondrement vers quelques classes. En revanche, elle ne dit rien de la
   justesse des prédictions : un classifieur qui échangerait les classes 4 et
-  9 aurait la même entropie marginale ($2{,}256$).
+  9 aurait la même entropie marginale ($2{,}256$). Elle est aussi peu
+  sensible à des erreurs partielles : pour les exécutions moins bonnes, la
+  même simulation appliquée à leurs prédictions sur le jeu de test donne
+  2,234 à 2,247, contre 2,255 pour les autres (voir
+  section~\ref{subsec:discussion}). Cet écart d'environ 0,02 n'apparaît pas
+  dans les valeurs enregistrées pendant l'entraînement, qui sont calculées
+  sur des probabilités et non sur des prédictions, et sont donc légèrement
+  plus élevées.
 
   \item \textbf{Entropie conditionnelle des images générées} ($H_{\text{fake}}$).
   Elle augmente de 2,08 à environ 2,23, proche du maximum. Le discriminateur
@@ -393,24 +400,68 @@ classifieur.
 \label{subsec:discussion}
 % ----------------------------------------------------------------------
 
-\paragraph{Origine possible des exécutions moins bonnes.}
+\paragraph{Origine des exécutions moins bonnes.}
 Dans CatGAN, les termes d'entropie poussent le discriminateur à regrouper
 les images non étiquetées en 10 groupes nets et équilibrés, et seules les 100
-images étiquetées indiquent quel groupe correspond à quel chiffre. Les trois
-exécutions moins bonnes ont la même entropie marginale que les autres
-(2,261). Cela exclut que deux chiffres entiers aient été fusionnés dans un
-même groupe : d'après la simulation de la section~\ref{subsec:entropies},
-une telle fusion ferait descendre cette entropie vers 2,12. Une explication
-plus plausible est que les groupes restent équilibrés mais ne correspondent
-pas exactement aux chiffres : par exemple, une partie des 4 serait rangée
-avec les 9 et inversement, ce qui ne change pas les proportions des classes.
-Une erreur de ce type touche d'un coup une partie entière du jeu de test, ce
-qui expliquerait la forme des résultats :
-un écart presque constant d'environ 5,5 points entre les deux groupes
-d'exécutions, plutôt qu'une dégradation progressive. Cette hypothèse n'a pas
-été vérifiée ; il faudrait calculer la matrice de confusion des trois
-exécutions concernées, ce qui demande de les relancer car les modèles n'ont
-pas été sauvegardés.
+images étiquetées indiquent quel groupe correspond à quel chiffre. Pour
+comprendre les trois exécutions moins bonnes, nous avons relancé les 9
+exécutions en enregistrant la matrice de confusion sur le jeu de test ; les
+accuracies obtenues sont identiques à celles du tableau~\ref{tab:par_execution}.
+La figure~\ref{fig:confusion} compare une exécution moins bonne et une
+exécution réussie qui utilisent les mêmes 100 images étiquetées.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{confusion/s0_t3.png}
+    \caption{Graines 0 et 3 (91,53\,\%)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{confusion/s0_t5.png}
+    \caption{Graines 0 et 5 (98,30\,\%)}
+  \end{subfigure}
+  \caption{Matrices de confusion de CatGAN sur le jeu de test (lignes :
+  vraie classe, colonnes : classe prédite), pour deux exécutions qui
+  utilisent les mêmes 100 images étiquetées.}
+  \label{fig:confusion}
+\end{figure}
+
+Les erreurs ne sont pas réparties uniformément : dans deux des trois
+exécutions moins bonnes, elles viennent surtout d'un seul chiffre, le 1.
+\begin{itemize}
+  \item Graines 0 et 3 (91,53\,\%) : seuls 43\,\% des 1 sont bien classés.
+  Les autres sont prédits 8 (364 images), 5 (166), 2 (66) ou 7 (39). Ces
+  erreurs représentent environ 640 des 847 erreurs de l'exécution.
+  \item Graines 2 et 5 (91,82\,\%) : 302 images de 1 sont prédites 3, ainsi
+  que 60 à 90 images de 5, de 7 et de 9. La classe 3 reçoit au total 1\,536
+  prédictions pour 1\,010 vraies images de 3.
+  \item Graines 1 et 4 (92,78\,\%) : les erreurs sont plus dispersées. Les
+  classes 7 et 5 ne sont bien classées qu'à 80\,\% environ (7 prédit 2, 1 ou
+  9 ; 5 prédit 0, 3, 9 ou 8), et 74 images de 6 sont prédites 0.
+\end{itemize}
+À titre de comparaison, la plus grande case hors diagonale de l'exécution
+réussie de la figure~\ref{fig:confusion} ne compte que 22 images.
+
+Ces matrices permettent d'écarter deux explications. D'une part, aucun
+chiffre n'est entièrement fusionné avec un autre : chaque classe garde la
+majorité de ses images. D'autre part, il ne s'agit pas d'un échange entre
+deux groupes, car les erreurs vont dans un seul sens : beaucoup de 1 sont
+prédits 8, mais presque aucun 8 n'est prédit 1. Ce que l'on observe, c'est
+qu'une partie d'un chiffre est rangée dans le groupe d'un autre chiffre. Le
+discriminateur a donc formé des groupes qui ne suivent pas exactement les
+chiffres, par exemple en séparant les 1 selon leur forme, et les 100 images
+étiquetées n'ont pas suffi à corriger ce découpage. Pourquoi le 1 est le plus
+touché n'a pas été étudié ; on peut noter que c'est la classe la plus
+fréquente et la plus simple visuellement.
+
+Enfin, ces échecs ne s'expliquent pas par le choix des 100 images
+étiquetées : avec le même tirage, les graines d'entraînement 4 et 5 donnent
+97,47\,\% et 98,30\,\%. C'est donc l'aléa de l'entraînement lui-même
+(initialisation, ordre des batchs, bruit) qui décide de la qualité du
+découpage.
 
 \paragraph{Écart avec l'article original.}
 Notre moyenne (95,68\,\%) reste inférieure aux 98,61\,\% de l'article,
@@ -438,8 +489,8 @@ du nombre d'exécutions qui échouent.
 \section{Conclusion}
 \label{sec:conclusion}
 % ======================================================================
-% TODO : résumé, limites, pistes (entraînement plus long, matrice de
-% confusion pour les exécutions moins bonnes, bruit 0.3, SMORMS3, ...).
+% TODO : résumé, limites, pistes (entraînement plus long, bruit 0.3,
+% SMORMS3, ...).
 
 % ======================================================================
 % Références

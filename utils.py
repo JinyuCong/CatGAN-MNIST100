@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 from torchvision.utils import save_image
 
+from config import cfg
 
 def seed_everything(seed: int, deterministic: bool = True):
     """Fixe la graine utilisée pendant l'entraînement : avec la même graine, 
@@ -128,6 +129,35 @@ def plot_entropy_curves(histories: list[dict[str, list[float]]], path: str, num_
     plt.close()
     
 
+def plot_confusion(cm: list[list[int]], path: str, title: str = "") -> None:
+    """Figure 4 : matrice de confusion sur le jeu de test (une exécution)
+
+    Args:
+        cm (list[list[int]]): Matrice K x K, cm[i][j] = nombre d'images de classe i prédites j
+        path (str): Chemin du fichier image
+        title (str, optional): Titre de la figure
+    """
+    cm = np.array(cm)
+    k = len(cm)
+
+    plt.figure(figsize=(5, 5))
+    plt.imshow(cm, cmap="Blues")
+    for i in range(k):
+        for j in range(k):
+            # texte blanc sur les cases foncées, noir sinon
+            color = "white" if cm[i, j] > cm.max() / 2 else "black"
+            plt.text(j, i, cm[i, j], ha="center", va="center", fontsize=7, color=color)
+    plt.xticks(range(k))
+    plt.yticks(range(k))
+    plt.xlabel("Predicted")
+    plt.ylabel("True")
+    plt.title(title)
+    plt.tight_layout()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    plt.savefig(path, dpi=200)
+    plt.close()
+
+
 @torch.no_grad()
 def save_generated_samples(gen: torch.nn.Module, fixed_z: torch.Tensor, path: str, nrow: int = 8) -> None:
     """Figure 3 : enregistre une grille d'images générées à partir d'un bruit fixe.
@@ -148,9 +178,11 @@ def save_generated_samples(gen: torch.nn.Module, fixed_z: torch.Tensor, path: st
     save_image(imgs, path, nrow=nrow, padding=2, pad_value=1.0)
 
 
-def make_plots(results_dir: str = "results/", fig_dir: str = "figures/", num_classes: int = 10) -> None:
-    """Lit les JSON enregistrés pendant l'entraînement et trace les figures 1 et 2.
+def make_plots(results_dir: str = "results/", fig_dir: str = "figures/", num_classes: int = 10,
+               sampling_seeds: list[int] = cfg.data.sampling_seeds, train_seeds: list[int] = cfg.train.train_random_seeds) -> None:
+    """Lit les JSON enregistrés pendant l'entraînement et trace les figures 1, 2 et 4.
     Les fichiers absents sont ignorés (par ex. si la baseline n'a pas encore été lancée).
+    Les graines doivent être celles de l'entraînement, pour nommer les matrices de confusion.
     """
     accs = {}
     for name, fname in [("Baseline", "baseline_acc.json"), ("CatGAN", "catgan_acc.json")]:
@@ -160,6 +192,16 @@ def make_plots(results_dir: str = "results/", fig_dir: str = "figures/", num_cla
     if accs:
         plot_acc_comparison(accs, os.path.join(fig_dir, "acc_comparison.png"))
 
+    # sauvegarder les courbes d'entropies
     p = os.path.join(results_dir, "catgan_history.json")
     if os.path.exists(p):
         plot_entropy_curves(load_json(p), os.path.join(fig_dir, "entropy_curves.png"), num_classes)
+    
+    # sauvegarder les matrices de confusion pour GAN
+    p = os.path.join(results_dir, "catgan_cm.json")
+    if os.path.exists(p):
+        accs_gan = load_json(os.path.join(results_dir, "catgan_acc.json"))
+        runs = [(s, t) for s in sampling_seeds for t in train_seeds]
+        for (s, t), cm, acc in zip(runs, load_json(p), accs_gan):
+            plot_confusion(cm, os.path.join(fig_dir, "confusion", f"s{s}_t{t}.png"),
+                           f"s{s}_t{t}, acc {acc * 100:.2f} %")
