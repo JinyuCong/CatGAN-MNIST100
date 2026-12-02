@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.21)  2 DEC 2026 14:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.21)  2 DEC 2026 14:37
 entering extended mode
  file:line:error style messages enabled.
  %&-line parsing enabled.
@@ -623,7 +623,7 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1.
 ) [10
 
-] (../prepare_dataset.py [11]) (../model.py [12]) (../train.py [13] [14] [15] [16]) (../utils.py [17] [18] [19]) (../main.py [20]) [21] (./rapport.aux)
+] (../prepare_dataset.py [11]) (../model.py [12]) (../train.py [13] [14] [15] [16]) (../utils.py [17] [18] [19]) [20] (../main.py) [21] (./rapport.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
@@ -632,18 +632,18 @@ Package rerunfilecheck Info: File `rapport.out' has not changed.
 (rerunfilecheck)             Checksum: 2F267CF552A25A3D1D04335BF9E1C939;4310.
  ) 
 Here is how much of TeX's memory you used:
- 17719 strings out of 469319
- 281837 string characters out of 5464008
+ 17744 strings out of 469319
+ 282208 string characters out of 5464008
  1654162 words of memory out of 5000000
- 45441 multiletter control sequences out of 15000+600000
+ 45454 multiletter control sequences out of 15000+600000
  700528 words of font info for 93 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,12n,79p,322b,2128s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt8.pfb>
-Output written on rapport.pdf (26 pages, 809693 bytes).
+Output written on rapport.pdf (26 pages, 811119 bytes).
 PDF statistics:
- 1430 PDF objects out of 1440 (max. 8388607)
- 1323 compressed objects within 14 object streams
- 862 named destinations out of 1000 (max. 500000)
+ 1446 PDF objects out of 1728 (max. 8388607)
+ 1339 compressed objects within 14 object streams
+ 874 named destinations out of 1000 (max. 500000)
  229 words of extra memory for PDF output out of 10000 (max. 10000000)
 

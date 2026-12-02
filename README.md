@@ -156,6 +156,8 @@ from utils import make_plots
 make_plots("results/", "figures/")
 ```
 
+La palette bordeaux et rouge et la police DejaVu Sans sont définies dans `utils.py`. Les matrices utilisent un dégradé de rouge dans les cellules ; cette commande régénère les PNG à partir des résultats enregistrés, sans réentraînement.
+
 ## Organisation du code
 
 Le [rapport final](rapport/rapport.pdf), les [consignes du projet](docs/consigne-projet.txt) et le [bilan initial de la revue](docs/BILAN_AVANT_RAPPORT.md) sont disponibles dans le dépôt. Le bilan décrit l'état avant la finalisation du rapport.

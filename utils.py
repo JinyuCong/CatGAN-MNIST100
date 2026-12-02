@@ -8,9 +8,20 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
+from matplotlib.colors import LinearSegmentedColormap
 from torchvision.utils import save_image
 
 from config import cfg
+
+PLOT_COLORS = ["#8A1538", "#D95D70", "#B13551", "#F0A0A9"]
+CONFUSION_CMAP = LinearSegmentedColormap.from_list(
+    "catgan_red", ["#FFF5F5", "#F8B4B4", "#D95D70", PLOT_COLORS[0]]
+)
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42,
+    "axes.titlesize": 9, "axes.titlecolor": PLOT_COLORS[0], "axes.labelsize": 8,
+    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
+})
 
 def seed_everything(seed: int, deterministic: bool = True):
     """Fixe la graine utilisée pendant l'entraînement : avec la même graine, 
@@ -96,10 +107,10 @@ def plot_acc_comparison(accs: dict[str, list[float]], path: str) -> None:
     stds = [np.std(accs[n]) * 100 for n in names]
 
     plt.figure(figsize=(4, 4))
-    plt.bar(names, means, yerr=stds, capsize=6)
-    plt.ylabel("Test accuracy (%)")
+    plt.bar(names, means, yerr=stds, capsize=6, color=PLOT_COLORS[:len(names)])
+    plt.ylabel("Bonnes classifications (%)")
     plt.ylim(min(means) - 10, 100)
-    plt.title("MNIST, 100 labels")
+    plt.title("MNIST, 100 étiquettes")
     plt.tight_layout()
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     plt.savefig(path, dpi=200)
@@ -115,13 +126,13 @@ def plot_entropy_curves(histories: list[dict[str, list[float]]], path: str, num_
         num_classes (int, optional): Nombre de classes, pour tracer la borne supérieure log K
     """
     plt.figure(figsize=(8, 4))
-    for key in ENTROPY_KEYS:
+    for key, color, style in zip(ENTROPY_KEYS, PLOT_COLORS, ["-", "--", "-.", ":"]):
         mean = np.mean([h[key] for h in histories], axis=0)  # moyenne sur les graines
-        plt.plot(range(1, len(mean) + 1), mean, label=key)
+        plt.plot(range(1, len(mean) + 1), mean, label=key, color=color, linestyle=style)
     plt.axhline(np.log(num_classes), color="gray", ls=":", label=f"log {num_classes}")
-    plt.xlabel("Epoch")
+    plt.xlabel("Époque")
     plt.gca().xaxis.set_major_locator(MaxNLocator(integer=True))  # epochs entières uniquement
-    plt.ylabel("Entropy")
+    plt.ylabel("Entropie (nats)")
     plt.legend(loc="upper left", bbox_to_anchor=(1.02, 1))
     plt.tight_layout()
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -141,7 +152,8 @@ def plot_confusion(cm: list[list[int]], path: str, title: str = "") -> None:
     k = len(cm)
 
     plt.figure(figsize=(5, 5))
-    plt.imshow(cm, cmap="Blues")
+    plt.imshow(cm, cmap=CONFUSION_CMAP, vmin=0)
+    plt.colorbar(label="Nombre d'images", fraction=0.046, pad=0.04)
     for i in range(k):
         for j in range(k):
             # texte blanc sur les cases foncées, noir sinon
@@ -149,8 +161,8 @@ def plot_confusion(cm: list[list[int]], path: str, title: str = "") -> None:
             plt.text(j, i, cm[i, j], ha="center", va="center", fontsize=7, color=color)
     plt.xticks(range(k))
     plt.yticks(range(k))
-    plt.xlabel("Predicted")
-    plt.ylabel("True")
+    plt.xlabel("Classe prédite")
+    plt.ylabel("Classe réelle")
     plt.title(title)
     plt.tight_layout()
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -204,4 +216,4 @@ def make_plots(results_dir: str = "results/", fig_dir: str = "figures/", num_cla
         runs = [(s, t) for s in sampling_seeds for t in train_seeds]
         for (s, t), cm, acc in zip(runs, load_json(p), accs_gan):
             plot_confusion(cm, os.path.join(fig_dir, "confusion", f"s{s}_t{t}.png"),
-                           f"s{s}_t{t}, acc {acc * 100:.2f} %")
+                           f"Graines ({s}, {t}) : {acc * 100:.2f} %".replace(".", ","))
