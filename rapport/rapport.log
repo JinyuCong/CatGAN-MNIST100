@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.21)  2 DEC 2026 14:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.21)  2 DEC 2026 14:26
 entering extended mode
  file:line:error style messages enabled.
  %&-line parsing enabled.
@@ -596,38 +596,28 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 303.
 [3] [4]
-<figures/entropies_rapport.pdf, id=253, 462.52798pt x 191.5155pt>
+<figures/entropies_rapport.pdf, id=253, 469.755pt x 191.5155pt>
 File: figures/entropies_rapport.pdf Graphic file (type pdf)
 <use figures/entropies_rapport.pdf>
 Package pdftex.def Info: figures/entropies_rapport.pdf  used on input line 501.
-(pdftex.def)             Requested size: 460.935pt x 190.86626pt.
+(pdftex.def)             Requested size: 460.935pt x 187.9206pt.
 [5 <./figures/entropies_rapport.pdf>]
-<../figures/samples/s0_t5/epoch_001.png, id=267, 242.9075pt x 242.9075pt>
-File: ../figures/samples/s0_t5/epoch_001.png Graphic file (type png)
-<use ../figures/samples/s0_t5/epoch_001.png>
-Package pdftex.def Info: ../figures/samples/s0_t5/epoch_001.png  used on input line 544.
-(pdftex.def)             Requested size: 138.28189pt x 138.28079pt.
-<../figures/samples/s0_t5/epoch_005.png, id=268, 242.9075pt x 242.9075pt>
-File: ../figures/samples/s0_t5/epoch_005.png Graphic file (type png)
-<use ../figures/samples/s0_t5/epoch_005.png>
-Package pdftex.def Info: ../figures/samples/s0_t5/epoch_005.png  used on input line 549.
-(pdftex.def)             Requested size: 138.28189pt x 138.28079pt.
-<../figures/samples/s0_t5/epoch_010.png, id=269, 242.9075pt x 242.9075pt>
-File: ../figures/samples/s0_t5/epoch_010.png Graphic file (type png)
-<use ../figures/samples/s0_t5/epoch_010.png>
-Package pdftex.def Info: ../figures/samples/s0_t5/epoch_010.png  used on input line 554.
-(pdftex.def)             Requested size: 138.28189pt x 138.28079pt.
-<figures/confusions_rapport.pdf, id=274, 469.755pt x 227.6505pt>
+<figures/echantillons_rapport.pdf, id=267, 469.755pt x 148.1535pt>
+File: figures/echantillons_rapport.pdf Graphic file (type pdf)
+<use figures/echantillons_rapport.pdf>
+Package pdftex.def Info: figures/echantillons_rapport.pdf  used on input line 542.
+(pdftex.def)             Requested size: 460.935pt x 145.37254pt.
+<figures/confusions_rapport.pdf, id=272, 469.755pt x 227.6505pt>
 File: figures/confusions_rapport.pdf Graphic file (type pdf)
 <use figures/confusions_rapport.pdf>
-Package pdftex.def Info: figures/confusions_rapport.pdf  used on input line 576.
+Package pdftex.def Info: figures/confusions_rapport.pdf  used on input line 562.
 (pdftex.def)             Requested size: 460.935pt x 223.37732pt.
-[6 <../figures/samples/s0_t5/epoch_001.png (PNG copy)> <../figures/samples/s0_t5/epoch_005.png (PNG copy)> <../figures/samples/s0_t5/epoch_010.png (PNG copy)>] [7 <./figures/confusions_rapport.pdf>] [8] [9
+[6 <./figures/echantillons_rapport.pdf>] [7 <./figures/confusions_rapport.pdf>] [8] [9
 
 ]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 716.
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 717.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 702.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 703.
 (../config.py
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1.
@@ -642,18 +632,18 @@ Package rerunfilecheck Info: File `rapport.out' has not changed.
 (rerunfilecheck)             Checksum: 2F267CF552A25A3D1D04335BF9E1C939;4310.
  ) 
 Here is how much of TeX's memory you used:
- 17748 strings out of 469319
- 282845 string characters out of 5464008
+ 17719 strings out of 469319
+ 281837 string characters out of 5464008
  1654162 words of memory out of 5000000
- 45469 multiletter control sequences out of 15000+600000
- 703525 words of font info for 94 fonts, out of 8000000 for 9000
+ 45441 multiletter control sequences out of 15000+600000
+ 700528 words of font info for 93 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,12n,79p,322b,2128s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt8.pfb>
-Output written on rapport.pdf (26 pages, 879608 bytes).
+<c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/wael/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt8.pfb>
+Output written on rapport.pdf (26 pages, 809819 bytes).
 PDF statistics:
- 1423 PDF objects out of 1440 (max. 8388607)
- 1318 compressed objects within 14 object streams
+ 1430 PDF objects out of 1440 (max. 8388607)
+ 1323 compressed objects within 14 object streams
  862 named destinations out of 1000 (max. 500000)
- 239 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 229 words of extra memory for PDF output out of 10000 (max. 10000000)
 
