@@ -1,35 +1,31 @@
 \babel@toc {french}{}\relax 
-\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
-\contentsline {section}{\numberline {2}Description des méthodes utilisées}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Données et protocole de découpage}{2}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Rappel : les réseaux adverses génératifs (GAN)}{2}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}CatGAN}{2}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {2.3.1}Entropies utilisées}{2}{subsubsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2.3.2}Objectif du discriminateur}{2}{subsubsection.2.3.2}%
-\contentsline {subsubsection}{\numberline {2.3.3}Objectif du générateur}{2}{subsubsection.2.3.3}%
-\contentsline {subsubsection}{\numberline {2.3.4}Extension semi-supervisée}{2}{subsubsection.2.3.4}%
-\contentsline {subsection}{\numberline {2.4}Architectures}{2}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Détails d'entraînement}{2}{subsection.2.5}%
-\contentsline {subsection}{\numberline {2.6}Différences avec l'article original}{2}{subsection.2.6}%
-\contentsline {section}{\numberline {3}Baseline : réseau entraîné sur uniquement 100 exemples}{2}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Modèle}{2}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Entraînement}{2}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Résultat de la baseline}{2}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Résultats obtenus}{2}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Comparaison baseline / CatGAN}{3}{subsection.4.1}%
-\contentsline {paragraph}{Une distribution bimodale.}{3}{section*.5}%
-\contentsline {paragraph}{La baseline.}{3}{section*.6}%
-\contentsline {subsection}{\numberline {4.2}Dynamique d'entraînement de CatGAN}{4}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Images générées}{5}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Discussion}{5}{subsection.4.4}%
-\contentsline {paragraph}{Origine des exécutions moins bonnes.}{5}{section*.9}%
-\contentsline {paragraph}{Écart avec l'article original.}{6}{section*.11}%
-\contentsline {paragraph}{Validité de l'évaluation.}{7}{section*.12}%
-\contentsline {section}{\numberline {5}Conclusion}{7}{section.5}%
-\contentsline {section}{\numberline {A}Code commenté}{7}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}\texttt {config.py} -- hyperparamètres}{7}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}\texttt {prepare\_dataset.py} -- données}{8}{subsection.A.2}%
-\contentsline {subsection}{\numberline {A.3}\texttt {model.py} -- architectures}{10}{subsection.A.3}%
-\contentsline {subsection}{\numberline {A.4}\texttt {train.py} -- entraînement et fonctions de perte}{11}{subsection.A.4}%
-\contentsline {subsection}{\numberline {A.5}\texttt {utils.py} -- utilitaires et figures}{16}{subsection.A.5}%
-\contentsline {subsection}{\numberline {A.6}\texttt {main.py} -- point d'entrée}{20}{subsection.A.6}%
+\contentsline {section}{Résumé}{i}{section*.1}%
+\contentsline {section}{Liste des tableaux}{iii}{section*.4}%
+\contentsline {section}{Liste des figures}{iv}{section*.6}%
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {2}Données et protocole d'évaluation}{1}{section.2}%
+\contentsline {section}{\numberline {3}Méthode}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Du GAN binaire au classifieur catégoriel}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Entropies et objectifs}{2}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Architectures}{3}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Entraînement et référence supervisée}{3}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Adaptations par rapport à l'article}{4}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Résultats}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Classification et variabilité}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Dynamique des entropies}{5}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Images générées}{6}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Analyse des confusions}{6}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Discussion et limites}{7}{section.5}%
+\contentsline {paragraph}{Portée de l'amélioration.}{7}{paragraph*.15}%
+\contentsline {paragraph}{Variabilité et interprétation des confusions.}{7}{paragraph*.16}%
+\contentsline {paragraph}{Comparaison à l'article.}{7}{paragraph*.17}%
+\contentsline {paragraph}{Sélection et reproductibilité.}{7}{paragraph*.18}%
+\contentsline {section}{\numberline {6}Conclusion}{8}{section.6}%
+\contentsline {section}{Références}{9}{section*.19}%
+\contentsline {section}{\numberline {A}Code commenté}{10}{section.A}%
+\contentsline {subsection}{\numberline {A.1}Configuration : \texttt {config.py}}{10}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Données : \texttt {prepare\_dataset.py}}{11}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Architectures : \texttt {model.py}}{12}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}Entraînement et objectifs : \texttt {train.py}}{13}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}Suivi et figures : \texttt {utils.py}}{17}{subsection.A.5}%
+\contentsline {subsection}{\numberline {A.6}Exécution : \texttt {main.py}}{20}{subsection.A.6}%

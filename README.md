@@ -39,7 +39,7 @@ Détail par exécution :
 
 - **Les données non étiquetées aident nettement.** En moyenne, CatGAN divise l'erreur par deux (8,6 % → 4,3 %). Six exécutions sur neuf dépassent 96,5 %, et la meilleure atteint 98,3 %, proche du résultat de l'article.
 - **Les résultats sont bimodaux.** Trois exécutions (91,5 %, 92,8 %, 91,8 %) n'apportent presque rien par rapport à la baseline. D'où le grand écart-type (2,63). Ces exécutions ne se distinguent ni par les courbes d'entropie, ni par la qualité des images générées : dans les deux cas, les images ressemblent à des chiffres.
-- **Les matrices de confusion montrent d'où viennent ces échecs.** Dans deux des trois exécutions, une partie d'un même chiffre, le 1, est rangée dans le groupe d'un autre chiffre : avec les graines 0 et 3, seuls 43 % des 1 sont bien classés (364 sont prédits 8, 166 prédits 5) ; avec les graines 2 et 5, 302 images de 1 sont prédites 3. Dans la troisième (graines 1 et 4), les erreurs sont plus dispersées (7 → 2, 6 → 0, 5 → plusieurs classes). Aucun chiffre n'est entièrement fusionné avec un autre, et les erreurs vont dans un seul sens (beaucoup de 1 prédits 8, presque aucun 8 prédit 1). Le tirage des 100 étiquettes n'est pas en cause : avec le même tirage que l'exécution à 91,5 %, les deux autres graines d'entraînement donnent 97,5 % et 98,3 %.
+- **Les matrices de confusion montrent d'où viennent ces échecs.** Dans deux des trois exécutions, une partie d'un même chiffre, le 1, est rangée dans le groupe d'un autre chiffre : avec les graines 0 et 3, seuls 43 % des 1 sont bien classés (364 sont prédits 8, 166 prédits 5) ; avec les graines 2 et 5, 302 images de 1 sont prédites 3. Dans la troisième (graines 1 et 4), les erreurs sont plus dispersées (7 → 2, 6 → 0, 5 → plusieurs classes). Aucun chiffre n'est entièrement fusionné avec un autre, et les erreurs vont dans un seul sens (beaucoup de 1 prédits 8, presque aucun 8 prédit 1). Le tirage seul ne suffit pas à expliquer les écarts : avec les mêmes 100 images, les graines d'entraînement produisent des scores différents. Une interaction entre le tirage et les aléas de l'entraînement reste possible.
 - **Écart avec l'article** (95,7 % contre 98,6 %). Plusieurs différences d'implémentation peuvent l'expliquer ; elles sont listées plus bas.
 
 ### Évolution des entropies (CatGAN, moyenne sur les 9 exécutions)
@@ -48,7 +48,7 @@ Détail par exécution :
   <img src="figures/entropy_curves.png" width="640" alt="Évolution des quatre entropies au fil des epochs">
 </p>
 
-- `H_marg_real` ≈ 2,26 et `H_marg_fake` ≈ 2,30 restent proches du maximum log 10 ≈ 2,303. Pour `H_marg_real`, une valeur un peu inférieure au maximum est normale : un classifieur parfait obtient 2,255 en moyenne sur des batchs de 100 images de MNIST, car les classes n'y sont jamais exactement équilibrées. Les prédictions utilisent donc les 10 classes, sans effondrement vers quelques classes. Cette entropie ne dit cependant rien de la justesse des prédictions et ne détecte pas les erreurs partielles des exécutions moins bonnes (voir les matrices de confusion ci-dessus).
+- `H_marg_real` ≈ 2,26 et `H_marg_fake` ≈ 2,30 sont proches du maximum log 10 ≈ 2,303. Ces valeurs décrivent la répartition des probabilités entre catégories sur les lots. Elles ne garantissent pas la justesse des prédictions et ne suffisent pas à exclure un effondrement partiel du générateur. Les matrices de confusion complètent ce suivi en localisant les erreurs de classification.
 - `H_real` passe de 0,62 à environ 0,06 : le discriminateur devient très sûr de lui sur les vraies images.
 - `H_fake` reste élevée (≈ 2,2) : le discriminateur reste incertain sur les images générées, comme le demande l'objectif.
 
@@ -126,7 +126,7 @@ Elles suivent le tableau 4 de l'article.
 Python 3.10 ou plus récent :
 
 ```bash
-pip install torch torchvision datasets numpy matplotlib scikit-learn scikit-learn
+pip install torch torchvision datasets numpy matplotlib scikit-learn
 ```
 
 MNIST est téléchargé automatiquement depuis le Hub Hugging Face (`ylecun/mnist`) au premier lancement.
