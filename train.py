@@ -155,7 +155,7 @@ def compute_loss_gen(disc: Discriminator, fake_img: torch.Tensor) -> tuple[torch
         tuple[torch.Tensor, ...]: 
             Perte du générateur, 
             entropie conditionnelle des images synthétiques, 
-            entropie des contours des images synthétiques
+            entropie marginale des images synthétiques
     """
     fake_logits = disc(fake_img)  # (100, 10)
     
@@ -286,4 +286,3 @@ def train_cat_gan() -> None:
     save_json(all_test_acc, os.path.join(cfg.train.results_dir, "catgan_acc.json"))
     save_json(all_history, os.path.join(cfg.train.results_dir, "catgan_history.json"))
     save_json(all_cm, os.path.join(cfg.train.results_dir, "catgan_cm.json"))
-    

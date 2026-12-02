@@ -4,6 +4,7 @@ import torch.nn as nn
 from config import cfg
 
 class GaussianNoise(nn.Module):
+    """Ajoute un bruit gaussien uniquement pendant l'entraînement."""
     def __init__(self, std: float = cfg.model.noise_std):
         super().__init__()
         self.std = std
@@ -15,6 +16,7 @@ class GaussianNoise(nn.Module):
 
 
 class ConvBlock(nn.Module):
+    """Convolution suivie de BatchNorm, de bruit et de LeakyReLU."""
     def __init__(self, in_channel: int, out_channel: int, 
                  kernel_size: int, std: int):
         super().__init__()
@@ -30,6 +32,7 @@ class ConvBlock(nn.Module):
 
 
 class Discriminator(nn.Module):
+    """Classe des images (B, 1, 28, 28) en produisant 10 logits par image."""
     def __init__(self, noise_std: float = cfg.model.noise_std):
         super().__init__()
         self.net = nn.Sequential(
@@ -51,6 +54,7 @@ class Discriminator(nn.Module):
     
     
 class Generator(nn.Module):
+    """Transforme un bruit (B, z_dim) en images (B, 1, 28, 28)."""
     def __init__(self, z_dim: int):
         super().__init__()
         self.fc = nn.Sequential(
