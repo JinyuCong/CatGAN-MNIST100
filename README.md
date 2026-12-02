@@ -158,6 +158,8 @@ make_plots("results/", "figures/")
 
 ## Organisation du code
 
+Le [rapport final](rapport/rapport.pdf), les [consignes du projet](docs/consigne-projet.txt) et le [bilan initial de la revue](docs/BILAN_AVANT_RAPPORT.md) sont disponibles dans le dépôt. Le bilan décrit l'état avant la finalisation du rapport.
+
 | Fichier | Rôle |
 |---|---|
 | `main.py` | Point d'entrée : lecture des arguments, entraînement, figures |

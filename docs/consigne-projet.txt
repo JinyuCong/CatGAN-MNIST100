@@ -1,0 +1,17 @@
+Projet :
+
+Prédiction des données MNIST avec uniquement 100 labels
+
+Fin du projet :
+
+Rapport a envoyer a hanczar_blaise AT yahoo. DOT fr
+
+Description des méthodes utilisées
+
+Baseline (réseaux sur uniquement 100 exemples)
+
+Résultats Obtenues
+
+Références
+
+Code commenté en annexes
