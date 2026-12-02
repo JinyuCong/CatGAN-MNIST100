@@ -140,6 +140,64 @@ def plot_entropy_curves(histories: list[dict[str, list[float]]], path: str, num_
     plt.close()
     
 
+def plot_entropy_panels(histories: list[dict[str, list[float]]], path: str, num_classes: int = 10) -> None:
+    """Figure 5 du rapport (section 4.2) : Entropies conditionnelles (gauche) et entropies marginales (droite),
+    images réelles vs images générées.
+    Courbe = moyenne sur les exécutions ; bande = +- un écart-type descriptif (diviseur N).
+
+    Args:
+        histories (list[dict[str, list[float]]]): une entrée par exécution, {nom de l'entropie: [valeur à chaque epoch]}
+        path (str): Chemin du fichier image
+        num_classes (int, optional): Nombre de classes, pour tracer la borne théorique log K
+    """
+    def fr(v: float, nd: int) -> str:
+        # nombre au format français (virgule décimale), sans zéros inutiles
+        return f"{v:.{nd}f}".rstrip("0").rstrip(".").replace(".", ",")
+
+    def stats(key: str):
+        arr = np.array([h[key] for h in histories])  # (exécutions, époques)
+        return arr.mean(axis=0), arr.std(axis=0)  # std avec diviseur N
+
+    log_k = np.log(num_classes)
+    n_epochs = len(histories[0][ENTROPY_KEYS[0]])
+    epochs = np.arange(1, n_epochs + 1)
+    xticks = sorted({1, 3, 5, 7, n_epochs})  # 1, 3, 5, 7, 10 pour 10 époques
+
+    panels = [
+        ("Entropies conditionnelles", "H_real", "H_fake",
+         [0, 0.5, 1, 1.5, 2], [fr(v, 1) for v in [0, 0.5, 1, 1.5, 2]] , fr(log_k, 1)),
+        ("Entropies marginales", "H_marg_real", "H_marg_fake",
+         [2.25, 2.27, 2.29], [fr(v, 2) for v in [2.25, 2.27, 2.29]], fr(log_k, 3)),
+    ]
+    series = [("Images réelles", "-", PLOT_COLORS[0]), ("Images générées", "--", PLOT_COLORS[1])]
+
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.2))
+    for ax, (title, key_real, key_fake, yticks, ylabels, log_label) in zip(axes, panels):
+        for (label, style, color), key in zip(series, [key_real, key_fake]):
+            mean, std = stats(key)
+            ax.plot(epochs, mean, color=color, linestyle=style, linewidth=1.8, label=label)
+            ax.fill_between(epochs, mean - std, mean + std, color=color, alpha=0.2, linewidth=0)
+        ax.axhline(log_k, color="gray", ls="--", lw=0.8)  # borne théorique log K
+        ax.set_yticks(yticks + [log_k])
+        ax.set_yticklabels(ylabels + [log_label])
+        ax.set_xticks(xticks)
+        ax.set_xlim(1, n_epochs)
+        ax.grid(True, color="0.9", linewidth=0.6)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.set_title(title)
+        ax.set_xlabel("Époque")
+        ax.set_ylabel("Entropie (nats)")
+        ax.legend(loc="center right")
+    axes[0].set_ylim(0, log_k + 0.05)
+    axes[1].set_ylim(2.25, log_k + 0.005)
+
+    fig.tight_layout()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
 def plot_confusion(cm: list[list[int]], path: str, title: str = "") -> None:
     """Figure 4 : matrice de confusion sur le jeu de test (une exécution)
 
@@ -208,6 +266,7 @@ def make_plots(results_dir: str = "results/", fig_dir: str = "figures/", num_cla
     p = os.path.join(results_dir, "catgan_history.json")
     if os.path.exists(p):
         plot_entropy_curves(load_json(p), os.path.join(fig_dir, "entropy_curves.png"), num_classes)
+        plot_entropy_panels(load_json(p), os.path.join(fig_dir, "entropy_panels.png"), num_classes)
     
     # sauvegarder les matrices de confusion pour GAN
     p = os.path.join(results_dir, "catgan_cm.json")
