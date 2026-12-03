@@ -71,7 +71,7 @@ Notons $p(y \mid x)$ la distribution prédite par le discriminateur $D$ sur les 
 Le discriminateur minimise :
 
 $$
-L_D = -H\big[\bar p_{\text{réel}}\big] + \mathbb{E}_{x\backsim X} \, H\big[p(y \mid x, D)\big] - \mathbb{E}_{z \backsim P(z)}\, H\big[p(y \mid G(z), D)\big] + \lambda \mathrm{CE}
+L_D = -H\big[\bar p_{\text{réel}}\big] + \mathbb{E}_{x\backsim X} \big[H\big[p(y \mid x, D)\big] \big] - \mathbb{E}_{z \backsim P(z)} \big[H\big[p(y \mid G(z), D)\big]\big] + \lambda \mathrm{CE}
 $$
 
 c'est-à-dire qu'il veut :
@@ -83,7 +83,7 @@ c'est-à-dire qu'il veut :
 Le générateur minimise :
 
 $$
-L_G = -H\big[\bar p_{\text{généré}}\big] + \mathbb{E}_{z \backsim P(z)} H\big[p(y \mid G(z), D)\big]
+L_G = -H\big[\bar p_{\text{généré}}\big] + \mathbb{E}_{z \backsim P(z)} \big[H\big[p(y \mid G(z), D)\big]\big]
 $$
 
 c'est-à-dire qu'il veut produire des images de toutes les classes, sur lesquelles le discriminateur est sûr de lui.
