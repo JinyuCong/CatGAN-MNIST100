@@ -172,7 +172,7 @@ def train_cat_gan() -> None:
     """
     all_test_acc = []
     all_history = []  # Historique des entropies, une entrée par graine
-    all_cm = []  # Matrices de confusion pour tous les graines
+    all_cm = []  # Matrices de confusion pour toutes les graines
     
     # Fixe la graine du modèle et la graine d'échantillonnage des données
     for samp_seed in cfg.data.sampling_seeds:

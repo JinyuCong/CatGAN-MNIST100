@@ -498,7 +498,7 @@ directement la perte de D.
 
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=\textwidth]{entropies_rapport.pdf}
+ \includegraphics[width=\textwidth]{entropy_panels.png}
  \caption[Évolution des entropies de CatGAN]{Entropies moyennes sur les neuf exécutions de CatGAN.
  Les bandes représentent un écart-type descriptif entre exécutions.
  Les mesures réelles proviennent du pas de D, les mesures générées du
@@ -539,7 +539,23 @@ d'évaluation du générateur.
 
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=\textwidth]{echantillons_rapport.pdf}
+ \begin{subfigure}{0.3\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{samples/s0_t5/epoch_001.png}
+  \caption{Époque 1}
+ \end{subfigure}
+ \hfill
+ \begin{subfigure}{0.3\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{samples/s0_t5/epoch_005.png}
+  \caption{Époque 5}
+ \end{subfigure}
+ \hfill
+ \begin{subfigure}{0.3\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{samples/s0_t5/epoch_010.png}
+  \caption{Époque 10}
+ \end{subfigure}
  \caption[Images générées aux époques 1, 5 et 10]{Images produites à partir des mêmes 64 vecteurs latents,
  pour les graines de tirage 0 et d'entraînement 5. Les grilles sont
  produites avec G en mode évaluation, alors que les entropies de la
@@ -559,12 +575,13 @@ figure~\ref{fig:confusions} compare deux exécutions utilisant les mêmes
 
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=\textwidth]{confusions_rapport.pdf}
+ \includegraphics[width=0.49\textwidth]{confusion/s0_t3.png}\hfill
+ \includegraphics[width=0.49\textwidth]{confusion/s0_t5.png}
  \caption[Comparaison des matrices de confusion de CatGAN]{Matrices de
- confusion de CatGAN, normalisées par vraie classe. Les lignes indiquent
- le chiffre réel et les colonnes la prédiction. Les valeurs sont exprimées
- en pourcentage ; les cases hors diagonale inférieures à 1\,\% ne sont
- pas annotées. Les deux exécutions utilisent le même tirage étiqueté.}
+ confusion de CatGAN sur le test, pour les graines $(0,3)$ à gauche et
+ $(0,5)$ à droite. Les lignes indiquent le chiffre réel et les colonnes la
+ prédiction ; chaque case donne un nombre d'images. Les deux exécutions
+ utilisent le même tirage étiqueté.}
  \label{fig:confusions}
 \end{figure}
 

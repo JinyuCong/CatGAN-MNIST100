@@ -96,7 +96,7 @@ def load_json(path: str):
 
 
 def plot_acc_comparison(accs: dict[str, list[float]], path: str) -> None:
-    """Figure 1 : accuracy de test de chaque méthode (moyenne +- écart-type sur les graines)
+    """Diagramme en barres : accuracy de test de chaque méthode (moyenne +- écart-type sur les graines)
 
     Args:
         accs (dict[str, list[float]]): {nom de la méthode: [acc de chaque graine]}
@@ -118,7 +118,7 @@ def plot_acc_comparison(accs: dict[str, list[float]], path: str) -> None:
 
 
 def plot_entropy_curves(histories: list[dict[str, list[float]]], path: str, num_classes: int = 10) -> None:
-    """Figure 2 : évolution des quatre entropies au fil des epochs (moyenne sur les graines)
+    """Courbes : évolution des quatre entropies au fil des epochs (moyenne sur les graines)
 
     Args:
         histories (list[dict[str, list[float]]]): une entrée par graine, {nom de l'entropie: [valeur à chaque epoch]}
@@ -141,7 +141,7 @@ def plot_entropy_curves(histories: list[dict[str, list[float]]], path: str, num_
     
 
 def plot_entropy_panels(histories: list[dict[str, list[float]]], path: str, num_classes: int = 10) -> None:
-    """Figure 5 du rapport (section 4.2) : Entropies conditionnelles (gauche) et entropies marginales (droite),
+    """Deux panneaux : entropies conditionnelles (gauche) et entropies marginales (droite),
     images réelles vs images générées.
     Courbe = moyenne sur les exécutions ; bande = +- un écart-type descriptif (diviseur N).
 
@@ -199,7 +199,7 @@ def plot_entropy_panels(histories: list[dict[str, list[float]]], path: str, num_
 
 
 def plot_confusion(cm: list[list[int]], path: str, title: str = "") -> None:
-    """Figure 4 : matrice de confusion sur le jeu de test (une exécution)
+    """Matrice de confusion sur le jeu de test (une exécution)
 
     Args:
         cm (list[list[int]]): Matrice K x K, cm[i][j] = nombre d'images de classe i prédites j
@@ -230,7 +230,7 @@ def plot_confusion(cm: list[list[int]], path: str, title: str = "") -> None:
 
 @torch.no_grad()
 def save_generated_samples(gen: torch.nn.Module, fixed_z: torch.Tensor, path: str, nrow: int = 8) -> None:
-    """Figure 3 : enregistre une grille d'images générées à partir d'un bruit fixe.
+    """Enregistre une grille d'images générées à partir d'un bruit fixe.
     Utiliser le même fixed_z à chaque epoch permet de suivre l'évolution du générateur.
 
     Args:
@@ -250,7 +250,7 @@ def save_generated_samples(gen: torch.nn.Module, fixed_z: torch.Tensor, path: st
 
 def make_plots(results_dir: str = "results/", fig_dir: str = "figures/", num_classes: int = 10,
                sampling_seeds: list[int] = cfg.data.sampling_seeds, train_seeds: list[int] = cfg.train.train_random_seeds) -> None:
-    """Lit les JSON enregistrés pendant l'entraînement et trace les figures 1, 2 et 4.
+    """Lit les JSON enregistrés pendant l'entraînement et trace les figures (accuracy, entropies, matrices de confusion).
     Les fichiers absents sont ignorés (par ex. si la baseline n'a pas encore été lancée).
     Les graines doivent être celles de l'entraînement, pour nommer les matrices de confusion.
     """

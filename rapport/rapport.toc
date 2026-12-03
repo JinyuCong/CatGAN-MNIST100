@@ -22,7 +22,7 @@
 \contentsline {paragraph}{Sélection et reproductibilité.}{7}{paragraph*.18}%
 \contentsline {section}{\numberline {6}Conclusion}{8}{section.6}%
 \contentsline {section}{Références}{9}{section*.19}%
-\contentsline {section}{\numberline {A}Code commenté}{10}{section.A}%
+\contentsline {section}{\numberline {A}Code commenté}{10}{appendix.A}%
 \contentsline {subsection}{\numberline {A.1}Configuration : \texttt {config.py}}{10}{subsection.A.1}%
 \contentsline {subsection}{\numberline {A.2}Données : \texttt {prepare\_dataset.py}}{11}{subsection.A.2}%
 \contentsline {subsection}{\numberline {A.3}Architectures : \texttt {model.py}}{12}{subsection.A.3}%
